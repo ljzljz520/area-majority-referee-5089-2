@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>区域多数 · 四区连通手绘岛图</title>
+<style>
+  body { margin: 0; font-family: "Kaiti SC", "STKaiti", "KaiTi", serif; background: #f4efe3; color: #3a3226; }
+  header { padding: 10px 18px; background: #e7dcc2; border-bottom: 2px solid #c9b787; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  h2 { font-size: 15px; margin: 0 0 6px; border-bottom: 1px dashed #b8a67a; padding-bottom: 3px; }
+  #controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+  button, select { font-family: inherit; font-size: 14px; background: #fff7e0; border: 1px solid #a08c5a;
+    border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  button:hover { background: #f3e6c0; }
+  .pbtn.sel { background: #e8cf8f; font-weight: bold; }
+  main { display: flex; gap: 14px; padding: 14px 18px; align-items: flex-start; }
+  #mapWrap { flex: 0 0 auto; position: relative; }
+  svg { width: 720px; max-width: 62vw; background: #bcd8e8; border: 3px solid #8a7a55; border-radius: 10px; }
+  .region { cursor: pointer; }
+  .region:hover { filter: brightness(1.06); }
+  .border { cursor: pointer; }
+  .rlabel { font-size: 22px; text-anchor: middle; fill: #4a3f2a; pointer-events: none; }
+  .infl { font-size: 13px; text-anchor: middle; fill: #6a5b3a; pointer-events: none; }
+  aside { flex: 1; min-width: 340px; display: flex; flex-direction: column; gap: 12px; }
+  aside section { background: #fbf6e8; border: 1px solid #c9b787; border-radius: 8px; padding: 8px 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid #d8c9a0; padding: 3px 6px; text-align: center; }
+  th { background: #efe3c2; }
+  .chip { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+  #banner { margin-top: 8px; padding: 6px 10px; background: #f0dfc0; border: 1px solid #b89b5e;
+    border-radius: 6px; font-size: 14px; }
+  #replayBar { margin-top: 8px; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+  #hint { font-size: 13px; color: #7a5a20; min-height: 18px; margin-top: 4px; }
+  #grid { max-height: 300px; overflow-y: auto; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>区域多数 · 四区连通手绘岛图</h1>
+  <div id="controls">
+    <label>工具
+      <select id="tool">
+        <option value="piece">放置棋子</option>
+        <option value="shared">放置共享棋子</option>
+        <option value="marker">放置影响标记</option>
+        <option value="move">移动棋子</option>
+        <option value="remove_shared">移除共享棋子</option>
+      </select>
+    </label>
+    <span>玩家</span><span id="playerBtns"></span>
+    <button id="btnEnd">结束计分</button>
+    <button id="btnPhase">推进阶段</button>
+    <button id="btnMode">计分方式</button>
+    <button id="btnRetry">重试入口</button>
+    <button id="btnSample">载入小样</button>
+  </div>
+  <div id="hint"></div>
+</header>
+<main>
+  <section id="mapWrap">
+    <svg id="map" viewBox="0 0 800 600"></svg>
+    <div id="banner" hidden></div>
+    <div id="replayBar">
+      <span>重放</span>
+      <button id="prev">上一步</button>
+      <span id="replayPos">-</span>
+      <button id="next">下一步</button>
+      <button id="replayExit">退出重放</button>
+    </div>
+  </section>
+  <aside>
+    <section><h2>阶段与分值表</h2><div id="phaseInfo"></div></section>
+    <section><h2>总分</h2><div id="totals"></div></section>
+    <section><h2>终局计分格</h2><table id="grid"></table></section>
+    <section><h2>本轮次序</h2><div id="order"></div></section>
+    <section><h2>两种计分的分歧点</h2><div id="divergence"></div></section>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const PALETTE = ["#d94f3d", "#3d6fd9", "#c9932b", "#4d9f6a"];
+const REGION_FILLS = {A: "#d3e8d7", B: "#cfdff0", C: "#f0dcc0", D: "#e5d5ec"};
+let MAP, REGIONS, NAMES, PLAYERS, TABLES;
+let COLORS = {};
+let LIVE = null;    // 服务器实时状态
+let STATE = null;   // 当前视图（实时或回放）
+let TOOL = "piece";
+let PLAYER = null;
+let MOVE_FROM = null;
+let REPLAY = null;  // {n, total}
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body),
+  };
+  const res = await fetch(path, opt);
+  const data = await res.json();
+  if (!res.ok) { alert(data.error || "操作被拒绝"); throw new Error(data.error); }
+  return data;
+}
+
+function hint(msg) { $("hint").textContent = msg; }
+
+async function act(op) {
+  op.player = PLAYER;
+  LIVE = STATE = await api("/api/action", op);
+  render();
+}
+
+async function regionClick(r) {
+  if (TOOL === "piece") await act({type: "place_piece", region: r});
+  else if (TOOL === "marker") await act({type: "place_marker", region: r});
+  else if (TOOL === "move") {
+    if (!MOVE_FROM) { MOVE_FROM = r; hint("移动棋子：已选起点 " + NAMES[r] + "，再点目标区域"); return; }
+    await act({type: "move_piece", from_region: MOVE_FROM, to_region: r});
+    MOVE_FROM = null; hint("");
+  }
+}
+
+async function borderClick(key) {
+  if (TOOL === "shared") await act({type: "place_shared", border: key.split("-")});
+  else if (TOOL === "remove_shared") await act({type: "remove_shared", border: key.split("-")});
+}
+
+function drawMap() {
+  const s = [];
+  s.push(`<path d="${MAP.island}" fill="#ead9ae" stroke="#c9b787" stroke-width="3"/>`);
+  for (const [key, pt] of Object.entries(MAP.borderPoints)) {
+    const [a, b] = key.split("-");
+    const ca = MAP.regions[a].label, cb = MAP.regions[b].label;
+    s.push(`<path d="M${ca[0]},${ca[1]} Q${pt[0]},${pt[1]} ${cb[0]},${cb[1]}" fill="none"
+      stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>`);
+  }
+  for (const r of REGIONS) {
+    const g = MAP.regions[r];
+    s.push(`<path d="${g.d}" fill="${REGION_FILLS[r]}" stroke="#8a7a55" stroke-width="2"
+      stroke-dasharray="7 5" class="region" data-region="${r}"/>`);
+    s.push(`<text class="rlabel" x="${g.label[0]}" y="${g.label[1]}">${NAMES[r]}</text>`);
+    const inf = STATE.influence[r] || {};
+    const txt = PLAYERS.filter(p => inf[p]).map(p => `${p}${inf[p]}`).join("　");
+    s.push(`<text class="infl" x="${g.label[0]}" y="${g.label[1] + 22}">${txt}</text>`);
+    (STATE.board.regions[r] || []).forEach((pc, i) => {
+      const ang = -Math.PI / 2 + i * Math.PI * 2 / 8;
+      const x = (g.label[0] + Math.cos(ang) * 44).toFixed(1);
+      const y = (g.label[1] + Math.sin(ang) * 44).toFixed(1);
+      if (pc.kind === "marker") {
+        s.push(`<polygon points="${x},${y - 11} ${x - 10},${y + 8} ${x + 10},${y + 8}"
+          fill="${COLORS[pc.player]}" stroke="#333" stroke-width="1"/>`);
+      } else {
+        s.push(`<circle cx="${x}" cy="${y}" r="10" fill="${COLORS[pc.player]}" stroke="#333" stroke-width="1"/>`);
+      }
+    });
+  }
+  for (const [key, pt] of Object.entries(MAP.borderPoints)) {
+    s.push(`<circle cx="${pt[0]}" cy="${pt[1]}" r="17" fill="#fff7e0" stroke="#8a7a55"
+      stroke-width="2" class="border" data-border="${key}"/>`);
+    (STATE.board.borders[key] || []).forEach((pc, i) => {
+      const x = pt[0] - 8 + i * 16;
+      s.push(`<circle cx="${x}" cy="${pt[1]}" r="7" fill="${COLORS[pc.player]}" stroke="#333" stroke-width="1"/>`);
+    });
+  }
+  $("map").innerHTML = s.join("");
+}
+
+function renderPanels() {
+  const modeName = STATE.mode === "frozen" ? "冻结版图" : "逐区即时计分";
+  $("phaseInfo").textContent = `第 ${STATE.phase} 阶段 · 已冻结分值表 [${STATE.table.join(" / ")}] · ${modeName}`;
+  $("btnMode").textContent = "计分方式: " + modeName;
+
+  let h = "<table><tr><th>玩家</th><th>总分</th></tr>";
+  for (const p of PLAYERS) {
+    h += `<tr><td><span class="chip" style="background:${COLORS[p]}"></span>${p}</td>
+      <td>${STATE.totals[p] || 0}</td></tr>`;
+  }
+  h += `</table><div>名次：${STATE.ranking.join(" &gt; ")}</div>`;
+  $("totals").innerHTML = h;
+
+  let g = "<tr><th>区域</th><th>名次</th><th>所属玩家</th><th>分值</th><th>阶段</th><th>公开时点</th></tr>";
+  for (const c of STATE.grid) {
+    const when = `第${c.public_turn}回合 ${c.public_time ? c.public_time.slice(11, 19) : ""}`;
+    if (c.status === "empty") {
+      g += `<tr><td>${NAMES[c.region]}</td><td colspan="3">空区 · 无人获奖</td><td>${c.phase}</td><td>${when}</td></tr>`;
+    } else {
+      g += `<tr><td>${NAMES[c.region]}</td><td>第${c.place}名${c.tied ? "(并列)" : ""}</td>
+        <td>${c.player}</td><td>${c.points}</td><td>${c.phase}</td><td>${when}</td></tr>`;
+    }
+  }
+  $("grid").innerHTML = g;
+
+  $("order").textContent = STATE.turn_order.length
+    ? STATE.turn_order.map((p, i) => `${i + 1}.${p}`).join(" → ")
+    : "（暂无行动）";
+
+  const d = STATE.divergence;
+  if (!d) { $("divergence").textContent = "（回放视图无分歧数据）"; }
+  else {
+    const fmt = t => PLAYERS.map(p => `${p}${t[p] || 0}`).join("　");
+    $("divergence").innerHTML =
+      `<div>冻结版图：${fmt(d.frozen.totals)} · 名次 ${d.frozen.ranking.join(" &gt; ")}</div>` +
+      `<div>逐区即时：${fmt(d.immediate.totals)} · 名次 ${d.immediate.ranking.join(" &gt; ")}</div>` +
+      `<div>分歧点：${d.first_divergence_turn == null ? "两种结果一致" : "第 " + d.first_divergence_turn + " 回合"}` +
+      `${d.rankings_differ ? " · 名次不同" : " · 名次相同"}</div>`;
+  }
+
+  const banner = $("banner");
+  if (REPLAY) { banner.hidden = false; banner.textContent = `重放中：第 ${REPLAY.n} / ${REPLAY.total} 步（只读）`; }
+  else if (STATE.ended) { banner.hidden = false; banner.textContent = "计分已结束 · 可用重试入口重新开始"; }
+  else banner.hidden = true;
+  $("replayPos").textContent = REPLAY ? `${REPLAY.n}/${REPLAY.total}` : "-";
+}
+
+function render() { drawMap(); renderPanels(); }
+
+function renderPlayers() {
+  $("playerBtns").innerHTML = PLAYERS.map(p =>
+    `<button class="pbtn ${p === PLAYER ? "sel" : ""}" data-p="${p}"
+      style="border-width:2px;border-color:${COLORS[p]}">${p}</button>`).join("");
+}
+
+async function stepReplay(d) {
+  const total = LIVE.op_log.length;
+  let n = REPLAY ? REPLAY.n + d : (d > 0 ? 1 : total - 1);
+  if (n >= total) { REPLAY = null; STATE = LIVE; render(); return; }
+  n = Math.max(0, n);
+  STATE = await api("/api/replay/step", {n, mode: LIVE.mode});
+  REPLAY = {n, total};
+  render();
+}
+
+async function init() {
+  const m = await api("/api/map");
+  MAP = m.map; REGIONS = m.regions; NAMES = m.names; PLAYERS = m.players; TABLES = m.tables;
+  PLAYERS.forEach((p, i) => COLORS[p] = PALETTE[i % PALETTE.length]);
+  PLAYER = PLAYERS[0];
+  renderPlayers();
+
+  LIVE = STATE = await api("/api/state");
+  render();
+
+  $("tool").onchange = ev => { TOOL = ev.target.value; MOVE_FROM = null; hint(""); };
+  $("playerBtns").onclick = ev => {
+    const b = ev.target.closest("[data-p]");
+    if (b) { PLAYER = b.dataset.p; renderPlayers(); }
+  };
+  $("map").addEventListener("click", async ev => {
+    if (REPLAY || STATE.ended) return;
+    const t = ev.target.closest("[data-region],[data-border]");
+    if (!t) return;
+    try {
+      if (t.dataset.border) await borderClick(t.dataset.border);
+      else await regionClick(t.dataset.region);
+    } catch (e) {}
+  });
+  $("btnEnd").onclick = async () => {
+    try { LIVE = STATE = await api("/api/action", {type: "end_scoring"}); REPLAY = null; render(); } catch (e) {}
+  };
+  $("btnPhase").onclick = async () => {
+    try { LIVE = STATE = await api("/api/action", {type: "advance_phase"}); render(); } catch (e) {}
+  };
+  $("btnMode").onclick = async () => {
+    const next = STATE.mode === "frozen" ? "immediate" : "frozen";
+    try { LIVE = STATE = await api("/api/mode", {mode: next}); render(); } catch (e) {}
+  };
+  $("btnRetry").onclick = async () => {
+    REPLAY = null; MOVE_FROM = null; hint("");
+    LIVE = STATE = await api("/api/reset", {}); render();
+  };
+  $("btnSample").onclick = async () => {
+    REPLAY = null; MOVE_FROM = null; hint("");
+    LIVE = STATE = await api("/api/load_scenario", {}); render();
+  };
+  $("prev").onclick = () => stepReplay(-1).catch(() => {});
+  $("next").onclick = () => stepReplay(1).catch(() => {});
+  $("replayExit").onclick = () => { REPLAY = null; STATE = LIVE; render(); };
+}
+init();
+</script>
+</body>
+</html>

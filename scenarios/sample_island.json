@@ -1,0 +1,66 @@
+{
+  "name": "四区连通手绘岛图·区域多数小样",
+  "players": ["红", "蓝", "黄"],
+  "phase_tables": [[5, 3, 1], [8, 4, 2]],
+  "ops": [
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_shared", "border": ["B", "C"]},
+    {"player": "蓝", "type": "place_piece", "region": "C"},
+    {"player": "黄", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "C"},
+    {"player": "黄", "type": "place_shared", "border": ["B", "C"]},
+    {"player": "黄", "type": "remove_shared", "border": ["B", "C"]},
+    {"player": "黄", "type": "place_marker", "region": "A"},
+    {"type": "end_scoring"}
+  ],
+  "expected": {
+    "frozen": {
+      "totals": {"红": 10, "蓝": 8, "黄": 5},
+      "ranking": ["红", "蓝", "黄"],
+      "cells": [
+        {"region": "A", "status": "scored", "player": "红", "points": 3, "place": 1, "tied": true, "public_turn": 10},
+        {"region": "A", "status": "scored", "player": "蓝", "points": 3, "place": 1, "tied": true, "public_turn": 10},
+        {"region": "A", "status": "scored", "player": "黄", "points": 3, "place": 1, "tied": true, "public_turn": 10},
+        {"region": "B", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 10},
+        {"region": "C", "status": "scored", "player": "蓝", "points": 5, "place": 1, "tied": false, "public_turn": 10},
+        {"region": "C", "status": "scored", "player": "黄", "points": 2, "place": 2, "tied": true, "public_turn": 10},
+        {"region": "C", "status": "scored", "player": "红", "points": 2, "place": 2, "tied": true, "public_turn": 10},
+        {"region": "D", "status": "empty", "public_turn": 10}
+      ]
+    },
+    "immediate": {
+      "totals": {"红": 43, "蓝": 28, "黄": 18},
+      "ranking": ["红", "蓝", "黄"],
+      "cells": [
+        {"region": "A", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 1},
+        {"region": "A", "status": "scored", "player": "红", "points": 4, "place": 1, "tied": true, "public_turn": 2},
+        {"region": "A", "status": "scored", "player": "蓝", "points": 4, "place": 1, "tied": true, "public_turn": 2},
+        {"region": "B", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 3},
+        {"region": "C", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 3},
+        {"region": "C", "status": "scored", "player": "红", "points": 4, "place": 1, "tied": true, "public_turn": 4},
+        {"region": "C", "status": "scored", "player": "蓝", "points": 4, "place": 1, "tied": true, "public_turn": 4},
+        {"region": "C", "status": "scored", "player": "红", "points": 3, "place": 1, "tied": true, "public_turn": 5},
+        {"region": "C", "status": "scored", "player": "蓝", "points": 3, "place": 1, "tied": true, "public_turn": 5},
+        {"region": "C", "status": "scored", "player": "黄", "points": 3, "place": 1, "tied": true, "public_turn": 5},
+        {"region": "C", "status": "scored", "player": "蓝", "points": 5, "place": 1, "tied": false, "public_turn": 6},
+        {"region": "C", "status": "scored", "player": "黄", "points": 2, "place": 2, "tied": true, "public_turn": 6},
+        {"region": "C", "status": "scored", "player": "红", "points": 2, "place": 2, "tied": true, "public_turn": 6},
+        {"region": "B", "status": "scored", "player": "红", "points": 4, "place": 1, "tied": true, "public_turn": 7},
+        {"region": "B", "status": "scored", "player": "黄", "points": 4, "place": 1, "tied": true, "public_turn": 7},
+        {"region": "C", "status": "scored", "player": "蓝", "points": 4, "place": 1, "tied": true, "public_turn": 7},
+        {"region": "C", "status": "scored", "player": "黄", "points": 4, "place": 1, "tied": true, "public_turn": 7},
+        {"region": "C", "status": "scored", "player": "红", "points": 1, "place": 3, "tied": false, "public_turn": 7},
+        {"region": "B", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 8},
+        {"region": "C", "status": "scored", "player": "蓝", "points": 5, "place": 1, "tied": false, "public_turn": 8},
+        {"region": "C", "status": "scored", "player": "黄", "points": 2, "place": 2, "tied": true, "public_turn": 8},
+        {"region": "C", "status": "scored", "player": "红", "points": 2, "place": 2, "tied": true, "public_turn": 8},
+        {"region": "A", "status": "scored", "player": "红", "points": 3, "place": 1, "tied": true, "public_turn": 9},
+        {"region": "A", "status": "scored", "player": "蓝", "points": 3, "place": 1, "tied": true, "public_turn": 9},
+        {"region": "A", "status": "scored", "player": "黄", "points": 3, "place": 1, "tied": true, "public_turn": 9},
+        {"region": "D", "status": "empty", "public_turn": 10}
+      ]
+    },
+    "divergence": {"first_divergence_turn": 1, "rankings_differ": false}
+  }
+}
