@@ -1,0 +1,184 @@
+{
+  "generated_at": "2026-12-06T03:06:26+00:00",
+  "checks": [
+    {
+      "name": "GET / 返回主入口",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /battle 返回战局工作台",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "默认 /api/map 为 v1 环边与三玩家",
+      "ok": true,
+      "detail": "island_v1_ring"
+    },
+    {
+      "name": "初始状态含 preview 与 divergence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旧端点 /api/load_scenario 小样可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旧端点 /api/reset 清空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /api/maps 列出 v1/v2",
+      "ok": true,
+      "detail": "['island_v1_ring', 'island_v2_reroute']"
+    },
+    {
+      "name": "v2 边表为 A-C 替换 A-B 且连通",
+      "ok": true,
+      "detail": "[['A', 'C'], ['B', 'C'], ['C', 'D'], ['D', 'A']]"
+    },
+    {
+      "name": "战局包清单含 7 个场景",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "手算账单端点返回甲账单 10:13",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "分支报告：平票对预期分支均与 expect 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/api/map_load 切到 v2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 裁判拒绝已删除的 A-B 边",
+      "ok": true,
+      "detail": "{'error': \"未知边界: ['A', 'B']（本地图版本 island_v2_reroute 没有这条邻接边）\"}"
+    },
+    {
+      "name": "v2 新边 A-C 可放共享",
+      "ok": true,
+      "detail": "{'A-C': [{'player': '红', 'kind': 'shared'}], 'B-C': [], 'C-D': [], 'A-D': []}"
+    },
+    {
+      "name": "载入甲停在倒数第二手（7 前缀、棋子 红2蓝5、试算 红5蓝15）",
+      "ok": true,
+      "detail": "turn=7 counts={'红': 2, '蓝': 5} prev={'红': 5, '蓝': 15}"
+    },
+    {
+      "name": "上下文带预定末手",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "甲执行末手+结算 → 红10:蓝13 名次蓝>红",
+      "ok": true,
+      "detail": "{'红': 10, '蓝': 13}"
+    },
+    {
+      "name": "甲 A 区红以 incumbent 取 5 分（保留地块）",
+      "ok": true,
+      "detail": "[{'region': 'A', 'phase': 1, 'public_turn': 9, 'public_time': '2026-12-06T03:06:26+00:00', 'status': 'scored', 'player': '红', 'points': 5, 'place': 1, 'tied': True, 'tie_break': 'incumbent'}]"
+    },
+    {
+      "name": "乙 adjacent → 红8:蓝15，结算顺序 B 先 A 后且 A 记录 neighbor_holder=蓝",
+      "ok": true,
+      "detail": "totals={'红': 8, '蓝': 15} order=['B', 'A', 'C', 'D']"
+    },
+    {
+      "name": "/api/compare tie 两侧分数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改边对 v1（AB）红13:蓝10 逆转",
+      "ok": true,
+      "detail": "{'红': 13, '蓝': 10}"
+    },
+    {
+      "name": "改边对 v2（AC）红8:蓝10 不逆转",
+      "ok": true,
+      "detail": "{'红': 8, '蓝': 10}"
+    },
+    {
+      "name": "compare 携带逆转链 起点蓝>红 → v1红>蓝 → v2蓝>红",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工作台实跑 edge v1 末手 → 13:10",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工作台实跑 edge v2 末手（A-C 桥）→ 8:10",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "双区翻转：前缀 A 平票/B 蓝多数",
+      "ok": true,
+      "detail": "{'A': None, 'B': '蓝', 'C': None, 'D': None}"
+    },
+    {
+      "name": "双区翻转：终局 红13:蓝11 且携带两处翻转",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两区领先·split：13:13，A 红蓝各 4 平分",
+      "ok": true,
+      "detail": "{'红': 13, '蓝': 13} [{'region': 'A', 'phase': 1, 'public_turn': 9, 'public_time': '2026-12-06T03:06:26+00:00', 'status': 'scored', 'player': '蓝', 'points': 4, 'place': 1, 'tied': True, 'tie_break': None}, {'region': 'A', 'phase': 1, 'public_turn': 9, 'public_time': '2026-12-06T03:06:26+00:00', 'status': 'scored', 'player': '红', 'points': 4, 'place': 1, 'tied': True, 'tie_break': None}]"
+    },
+    {
+      "name": "两区领先·incumbent：A 红5/B 蓝5 保留地块，总分仍 13:13",
+      "ok": true,
+      "detail": "{('A', '红'): (5, 'incumbent'), ('A', '蓝'): (3, 'incumbent'), ('B', '蓝'): (5, 'incumbent'), ('B', '红'): (3, 'incumbent'), ('C', '蓝'): (5, None), ('D', '红'): (5, None)}"
+    },
+    {
+      "name": "两区领先·adjacent：结算顺序 D,A,C,B",
+      "ok": true,
+      "detail": "['D', 'A', 'C', 'B']"
+    },
+    {
+      "name": "重排 XY → 红18:蓝11",
+      "ok": true,
+      "detail": "{'红': 18, '蓝': 11}"
+    },
+    {
+      "name": "重排 YX → 红16:蓝13",
+      "ok": true,
+      "detail": "{'红': 16, '蓝': 13}"
+    },
+    {
+      "name": "自定义队列 [Y,X] 与 YX 同账",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/api/run_sequence 无状态复演甲账单 10:13",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未知战局返回 400",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "ok": true,
+  "base": "http://127.0.0.1:47337",
+  "passed": 35,
+  "total": 35
+}

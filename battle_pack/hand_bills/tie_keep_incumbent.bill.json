@@ -1,0 +1,25 @@
+{
+  "bill_id": "tie_keep_incumbent.bill",
+  "scenario_id": "tie_keep_incumbent",
+  "table": [5, 3],
+  "rule": "incumbent：平票组中最近触碰该区的玩家独占首位 5 分，其余人取次位 3 分",
+  "start": {"piece_counts": {"红": 2, "蓝": 5}, "score_preview": {"红": 5, "蓝": 15}},
+  "final_regions": [
+    {"region": "A", "influence": {"红": 1, "蓝": 1}, "tie": true, "incumbent": "红",
+     "formula": "A=红1区域子+蓝1(A-B桥共享)，1:1 平票；最近落子是第8手红方在A，即时控制者=红 → 红取首位5，蓝取次位3",
+     "awards": [{"player": "红", "points": 5, "place": 1}, {"player": "蓝", "points": 3, "place": 2}]},
+    {"region": "B", "influence": {"蓝": 3}, "tie": false,
+     "formula": "B=蓝2区域子+蓝1桥共享=蓝3，红0 → 蓝独占首位5",
+     "awards": [{"player": "蓝", "points": 5, "place": 1}]},
+    {"region": "C", "influence": {"红": 2}, "tie": false,
+     "formula": "C=红2区域子 → 红独占首位5",
+     "awards": [{"player": "红", "points": 5, "place": 1}]},
+    {"region": "D", "influence": {"蓝": 2}, "tie": false,
+     "formula": "D=蓝2区域子 → 蓝独占首位5",
+     "awards": [{"player": "蓝", "points": 5, "place": 1}]}
+  ],
+  "totals": {"红": 10, "蓝": 13},
+  "arithmetic": "红=A5+C5=10；蓝=A3+B5+D5=13",
+  "ranking": ["蓝", "红"],
+  "note": "与战局乙起点完全相同（7个前缀行动、棋子 红2蓝5、试算 红5蓝15），仅裁定规则不同"
+}

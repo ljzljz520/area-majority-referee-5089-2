@@ -1,0 +1,38 @@
+{
+  "bill_id": "two_region_double_flip.bill",
+  "scenario_id": "two_region_double_flip",
+  "table": [5, 3],
+  "rule": "frozen + split；最后一手 A-B 共享同时改变 A、B 两区多数",
+  "before_bill": {
+    "note": "倒数第二手局面（7 个前缀行动后）试算",
+    "regions": [
+      {"region": "A", "influence": {"红": 1, "蓝": 1}, "formula": "A 1:1 平票，平分 (5+3)//2=4 各",
+       "awards": [{"player": "红", "points": 4, "place": 1}, {"player": "蓝", "points": 4, "place": 1}]},
+      {"region": "B", "influence": {"红": 1, "蓝": 2}, "formula": "B 蓝2>红1 → 蓝5，红3",
+       "awards": [{"player": "蓝", "points": 5, "place": 1}, {"player": "红", "points": 3, "place": 2}]},
+      {"region": "C", "influence": {"红": 1, "蓝": 1}, "formula": "C 1:1 平票 → 各4",
+       "awards": [{"player": "红", "points": 4, "place": 1}, {"player": "蓝", "points": 4, "place": 1}]},
+      {"region": "D", "influence": {}, "formula": "D 空区", "awards": []}
+    ],
+    "totals": {"红": 11, "蓝": 13},
+    "majority_holders": {"A": null, "B": "蓝", "C": null, "D": null}
+  },
+  "final_regions": [
+    {"region": "A", "influence": {"红": 2, "蓝": 1}, "flip": "平票 → 红多数",
+     "formula": "A 加入红桥共享后 红2:蓝1 → 红5，蓝3",
+     "awards": [{"player": "红", "points": 5, "place": 1}, {"player": "蓝", "points": 3, "place": 2}]},
+    {"region": "B", "influence": {"红": 2, "蓝": 2}, "flip": "蓝多数 → 平票",
+     "formula": "B 加入红桥共享后 红2:蓝2 → 平分 (5+3)//2=4 各",
+     "awards": [{"player": "红", "points": 4, "place": 1}, {"player": "蓝", "points": 4, "place": 1}]},
+    {"region": "C", "influence": {"红": 1, "蓝": 1}, "unchanged": true,
+     "formula": "C 仍 1:1 → 各4",
+     "awards": [{"player": "红", "points": 4, "place": 1}, {"player": "蓝", "points": 4, "place": 1}]},
+    {"region": "D", "influence": {}, "unchanged": true,
+     "formula": "D 空区", "awards": []}
+  ],
+  "totals": {"红": 13, "蓝": 11},
+  "arithmetic": "红=A5+B4+C4=13；蓝=A3+B4+C4=11",
+  "ranking": ["红", "蓝"],
+  "majority_flips_verified": [{"region": "A", "before": null, "after": "红"}, {"region": "B", "before": "蓝", "after": null}],
+  "lesson": "一项行动（A-B 放共享）改变两个区的多数：A 平票变红、B 蓝多数变平"
+}

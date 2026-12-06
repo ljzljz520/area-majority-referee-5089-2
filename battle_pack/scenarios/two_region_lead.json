@@ -1,0 +1,78 @@
+{
+  "schema": "area-majority-battle/v1",
+  "id": "two_region_lead",
+  "title": "验收残局 · 两区并列领先，走出两种结算",
+  "kind": "two_lead",
+  "map_id": "island_v1_ring",
+  "players": ["红", "蓝"],
+  "phase_tables": [[5, 3]],
+  "mode": "frozen",
+  "tie_policy": "split",
+  "adjacent_links": {},
+  "open_at": "penultimate_hand",
+  "narrative": "载入即停在倒数第二手：北岬 A（蓝先落、红后落，红为即时控制者）与东湾 B（红先落、蓝后落，蓝为即时控制者）两个区域都是红蓝 1:1 平票，构成两区并列领先；南礁 C 蓝两枚独占、西林 D 红一枚独占。此时试算总分 红13:蓝13 完全并列。玩家执行最后一手（红在 D 补第二枚，不改变任何多数）后，可选择三种裁判结算：平分、即时控制者保留、邻区联动重算；前两种是验收要求的“两种结算”，第三种展示不同程序可得到相同地块归属。",
+  "start_fingerprint": {
+    "prefix_turns": 7,
+    "piece_counts": {"红": 3, "蓝": 4},
+    "preview_totals_split": {"红": 13, "蓝": 13},
+    "tied_lead_regions": ["A", "B"]
+  },
+  "prefix_ops": [
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "C"},
+    {"player": "红", "type": "place_piece", "region": "D"}
+  ],
+  "final_hand": {"player": "红", "type": "place_piece", "region": "D"},
+  "tail_ops": [{"type": "end_scoring"}],
+  "full_ops": [
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "C"},
+    {"player": "红", "type": "place_piece", "region": "D"},
+    {"player": "红", "type": "place_piece", "region": "D"},
+    {"type": "end_scoring"}
+  ],
+  "routes": [
+    {
+      "route_id": "split",
+      "label": "结算一 · 平票平分（现行规则）",
+      "tie_policy": "split",
+      "adjacent_links": {},
+      "expect": {"totals": {"红": 13, "蓝": 13}, "ranking": ["红", "蓝"]}
+    },
+    {
+      "route_id": "incumbent",
+      "label": "结算二 · 即时控制者保留地块",
+      "tie_policy": "incumbent",
+      "adjacent_links": {},
+      "expect": {"totals": {"红": 13, "蓝": 13}, "ranking": ["红", "蓝"]},
+      "cell_highlights": [
+        {"region": "A", "player": "红", "points": 5, "tie_break": "incumbent"},
+        {"region": "A", "player": "蓝", "points": 3, "tie_break": "incumbent"},
+        {"region": "B", "player": "蓝", "points": 5, "tie_break": "incumbent"},
+        {"region": "B", "player": "红", "points": 3, "tie_break": "incumbent"}
+      ]
+    },
+    {
+      "route_id": "adjacent",
+      "label": "结算三 · 邻区联动重算（A 等 D、B 等 C）",
+      "tie_policy": "adjacent",
+      "adjacent_links": {"A": "D", "B": "C"},
+      "expect": {"totals": {"红": 13, "蓝": 13}, "ranking": ["红", "蓝"]},
+      "settlement_order": ["D", "A", "C", "B"]
+    }
+  ],
+  "hand_bill": "hand_bills/two_region_lead.bill.json",
+  "expect": {
+    "totals": {"红": 13, "蓝": 13},
+    "ranking": ["红", "蓝"],
+    "settlement_order": ["A", "B", "C", "D"]
+  }
+}

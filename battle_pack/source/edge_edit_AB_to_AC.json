@@ -1,0 +1,10 @@
+{
+  "patch_id": "edge_edit_AB_to_AC",
+  "description": "作者只改一处输入：把环边 A-B（北岬—东湾，桥点 400,165）替换为对角线 A-C（北岬—南礁，新桥点 398,300）。其余三区几何、另外三条边、命名与填色全部不变；改后仍是四区连通图（A-C-B 与 A-D-C 两条通路）。",
+  "map_id": "island_v2_reroute",
+  "name": "四区连通手绘岛图·改边版（AB→AC）",
+  "change_edge": {
+    "old": ["A", "B"],
+    "new": {"a": "A", "b": "C", "point": [398, 300]}
+  }
+}

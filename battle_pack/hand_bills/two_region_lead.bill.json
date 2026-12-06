@@ -1,0 +1,64 @@
+{
+  "bill_id": "two_region_lead.bill",
+  "scenario_id": "two_region_lead",
+  "table": [5, 3],
+  "shared_board": {
+    "note": "两区并列领先残局：A、B 均为红蓝 1:1；C 蓝2；D 红1（前缀停在倒数第二手），末手红在 D 补第二枚",
+    "prefix_totals_split": {"红": 13, "蓝": 13}
+  },
+  "routes": [
+    {
+      "route_id": "split",
+      "label": "结算一 · 平票平分",
+      "regions": [
+        {"region": "A", "influence": {"蓝": 1, "红": 1}, "formula": "A 1:1 → (5+3)//2=4 各",
+         "awards": [{"player": "红", "points": 4}, {"player": "蓝", "points": 4}]},
+        {"region": "B", "influence": {"红": 1, "蓝": 1}, "formula": "B 1:1 → 4 各",
+         "awards": [{"player": "红", "points": 4}, {"player": "蓝", "points": 4}]},
+        {"region": "C", "influence": {"蓝": 2}, "formula": "C 蓝2 → 蓝5",
+         "awards": [{"player": "蓝", "points": 5}]},
+        {"region": "D", "influence": {"红": 2}, "formula": "D 红2（末手后）→ 红5",
+         "awards": [{"player": "红", "points": 5}]}
+      ],
+      "totals": {"红": 13, "蓝": 13},
+      "arithmetic": "红=4+4+5=13；蓝=4+4+5=13",
+      "ranking": ["红", "蓝"]
+    },
+    {
+      "route_id": "incumbent",
+      "label": "结算二 · 即时控制者保留地块",
+      "regions": [
+        {"region": "A", "influence": {"蓝": 1, "红": 1}, "incumbent": "红",
+         "formula": "A 中红第2手落子晚于蓝第1手 → 即时控制者红保留北岬：红5，蓝3",
+         "awards": [{"player": "红", "points": 5}, {"player": "蓝", "points": 3}]},
+        {"region": "B", "influence": {"红": 1, "蓝": 1}, "incumbent": "蓝",
+         "formula": "B 中蓝第4手落子晚于红第3手 → 即时控制者蓝保留东湾：蓝5，红3",
+         "awards": [{"player": "蓝", "points": 5}, {"player": "红", "points": 3}]},
+        {"region": "C", "influence": {"蓝": 2}, "formula": "C → 蓝5", "awards": [{"player": "蓝", "points": 5}]},
+        {"region": "D", "influence": {"红": 2}, "formula": "D → 红5", "awards": [{"player": "红", "points": 5}]}
+      ],
+      "totals": {"红": 13, "蓝": 13},
+      "arithmetic": "红=A5+B3+D5=13；蓝=A3+B5+C5=13",
+      "ranking": ["红", "蓝"],
+      "note": "总分仍并列，但两块平票地块分别被各自即时控制者保留，计分格与平分结算逐格不同"
+    },
+    {
+      "route_id": "adjacent",
+      "label": "结算三 · 邻区联动重算（A 等 D、B 等 C）",
+      "settlement_order": ["D", "A", "C", "B"],
+      "regions": [
+        {"region": "D", "influence": {"红": 2}, "formula": "先结算 D：红独占多数，持有者红", "awards": [{"player": "红", "points": 5}]},
+        {"region": "A", "influence": {"蓝": 1, "红": 1}, "neighbor_holder": "红",
+         "formula": "A 等邻区 D 结算后重算，D 持有者红在平票组 → 红5蓝3",
+         "awards": [{"player": "红", "points": 5}, {"player": "蓝", "points": 3}]},
+        {"region": "C", "influence": {"蓝": 2}, "formula": "先结算 C：蓝独占多数，持有者蓝", "awards": [{"player": "蓝", "points": 5}]},
+        {"region": "B", "influence": {"红": 1, "蓝": 1}, "neighbor_holder": "蓝",
+         "formula": "B 等邻区 C 结算后重算，C 持有者蓝在平票组 → 蓝5红3",
+         "awards": [{"player": "蓝", "points": 5}, {"player": "红", "points": 3}]}
+      ],
+      "totals": {"红": 13, "蓝": 13},
+      "ranking": ["红", "蓝"],
+      "note": "不同裁定程序与结算二得到相同地块归属，说明仅凭终局得分无法反推是哪一种程序（方法论边界）"
+    }
+  ]
+}

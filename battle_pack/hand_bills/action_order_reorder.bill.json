@@ -1,0 +1,40 @@
+{
+  "bill_id": "action_order_reorder.bill",
+  "scenario_id": "action_order_reorder",
+  "table": [5, 3],
+  "mode": "immediate",
+  "rule": "逐区即时：每个行动后按当时快照结算 A 区并立即入账；空区 B/C/D 在终局补记空事件，无分值",
+  "prefix_ledger": [
+    {"turn": 1, "action": "红在 A 放棋子", "influence": {"红": 1}, "awards": [{"player": "红", "points": 5}]},
+    {"turn": 2, "action": "蓝在 A 放棋子", "influence": {"红": 1, "蓝": 1}, "awards": [{"player": "红", "points": 4}, {"player": "蓝", "points": 4}]}
+  ],
+  "orders": [
+    {
+      "order_id": "XY",
+      "label": "X 红再落 A → Y 蓝再落 A",
+      "events": [
+        {"turn": 3, "action": "X 红再落 A", "influence": {"红": 2, "蓝": 1}, "formula": "红多数 → 红5蓝3",
+         "awards": [{"player": "红", "points": 5}, {"player": "蓝", "points": 3}]},
+        {"turn": 4, "action": "Y 蓝再落 A", "influence": {"红": 2, "蓝": 2}, "formula": "平票平分 → 各 (5+3)//2=4",
+         "awards": [{"player": "红", "points": 4}, {"player": "蓝", "points": 4}]}
+      ],
+      "cumulative_formula": "红=5(turn1)+4(turn2)+5(turn3)+4(turn4)=18；蓝=4(turn2)+3(turn3)+4(turn4)=11",
+      "totals": {"红": 18, "蓝": 11},
+      "ranking": ["红", "蓝"]
+    },
+    {
+      "order_id": "YX",
+      "label": "Y 蓝再落 A → X 红再落 A",
+      "events": [
+        {"turn": 3, "action": "Y 蓝再落 A", "influence": {"红": 1, "蓝": 2}, "formula": "蓝多数 → 蓝5红3",
+         "awards": [{"player": "蓝", "points": 5}, {"player": "红", "points": 3}]},
+        {"turn": 4, "action": "X 红再落 A", "influence": {"红": 2, "蓝": 2}, "formula": "平票平分 → 各4",
+         "awards": [{"player": "红", "points": 4}, {"player": "蓝", "points": 4}]}
+      ],
+      "cumulative_formula": "红=5(turn1)+4(turn2)+3(turn3)+4(turn4)=16；蓝=4(turn2)+5(turn3)+4(turn4)=13",
+      "totals": {"红": 16, "蓝": 13},
+      "ranking": ["红", "蓝"]
+    }
+  ],
+  "lesson": "终局行动顺序改变即时结算的快照序列，账单总分随之改变；玩家重排后必须以独立手算账单为准核对名次"
+}

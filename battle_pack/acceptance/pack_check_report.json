@@ -1,0 +1,377 @@
+{
+  "generated_at": "2026-12-06T03:06:26+00:00",
+  "checks": [
+    {
+      "name": "手算账单 action_order_reorder.bill.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手算账单 edge_reroute_v1_ring.bill.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手算账单 edge_reroute_v2_reroute.bill.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手算账单 tie_keep_incumbent.bill.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手算账单 tie_wait_adjacent.bill.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手算账单 two_region_double_flip.bill.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手算账单 two_region_lead.bill.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tie_keep_incumbent 总分",
+      "ok": true,
+      "detail": "engine={'红': 10, '蓝': 13} expect={'红': 10, '蓝': 13}"
+    },
+    {
+      "name": "tie_keep_incumbent 名次",
+      "ok": true,
+      "detail": "engine=['蓝', '红'] expect=['蓝', '红']"
+    },
+    {
+      "name": "tie_keep_incumbent 终局计分格",
+      "ok": true,
+      "detail": "engine=[('A', 'scored', '红', 5, 1, True, 'incumbent'), ('A', 'scored', '蓝', 3, 2, True, 'incumbent'), ('B', 'scored', '蓝', 5, 1, False, None), ('C', 'scored', '红', 5, 1, False, None), ('D', 'scored', '蓝', 5, 1, False, None)] expect=[('A', 'scored', '红', 5, 1, True, 'incumbent'), ('A', 'scored', '蓝', 3, 2, True, 'incumbent'), ('B', 'scored', '蓝', 5, 1, False, None), ('C', 'scored', '红', 5, 1, False, None), ('D', 'scored', '蓝', 5, 1, False, None)]"
+    },
+    {
+      "name": "tie_keep_incumbent 结算顺序",
+      "ok": true,
+      "detail": "order=['A', 'B', 'C', 'D']"
+    },
+    {
+      "name": "tie_keep_incumbent 逐事件独立复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tie_keep_incumbent 总分=逐区之和",
+      "ok": true,
+      "detail": "{'红': 10, '蓝': 13} vs {'红': 10, '蓝': 13}"
+    },
+    {
+      "name": "tie_wait_adjacent 总分",
+      "ok": true,
+      "detail": "engine={'红': 8, '蓝': 15} expect={'红': 8, '蓝': 15}"
+    },
+    {
+      "name": "tie_wait_adjacent 名次",
+      "ok": true,
+      "detail": "engine=['蓝', '红'] expect=['蓝', '红']"
+    },
+    {
+      "name": "tie_wait_adjacent 终局计分格",
+      "ok": true,
+      "detail": "engine=[('A', 'scored', '蓝', 5, 1, True, 'adjacent'), ('A', 'scored', '红', 3, 2, True, 'adjacent'), ('B', 'scored', '蓝', 5, 1, False, None), ('C', 'scored', '红', 5, 1, False, None), ('D', 'scored', '蓝', 5, 1, False, None)] expect=[('A', 'scored', '蓝', 5, 1, True, 'adjacent'), ('A', 'scored', '红', 3, 2, True, 'adjacent'), ('B', 'scored', '蓝', 5, 1, False, None), ('C', 'scored', '红', 5, 1, False, None), ('D', 'scored', '蓝', 5, 1, False, None)]"
+    },
+    {
+      "name": "tie_wait_adjacent 结算顺序",
+      "ok": true,
+      "detail": "order=['B', 'A', 'C', 'D']"
+    },
+    {
+      "name": "tie_wait_adjacent 逐事件独立复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tie_wait_adjacent 总分=逐区之和",
+      "ok": true,
+      "detail": "{'红': 8, '蓝': 15} vs {'红': 8, '蓝': 15}"
+    },
+    {
+      "name": "edge_reroute_v1_ring 总分",
+      "ok": true,
+      "detail": "engine={'红': 13, '蓝': 10} expect={'红': 13, '蓝': 10}"
+    },
+    {
+      "name": "edge_reroute_v1_ring 名次",
+      "ok": true,
+      "detail": "engine=['红', '蓝'] expect=['红', '蓝']"
+    },
+    {
+      "name": "edge_reroute_v1_ring 终局计分格",
+      "ok": true,
+      "detail": "engine=[('A', 'scored', '蓝', 5, 1, False, None), ('A', 'scored', '红', 3, 2, False, None), ('B', 'scored', '红', 5, 1, False, None), ('C', 'scored', '红', 5, 1, False, None), ('D', 'scored', '蓝', 5, 1, False, None)] expect=[('A', 'scored', '蓝', 5, 1, False, None), ('A', 'scored', '红', 3, 2, False, None), ('B', 'scored', '红', 5, 1, False, None), ('C', 'scored', '红', 5, 1, False, None), ('D', 'scored', '蓝', 5, 1, False, None)]"
+    },
+    {
+      "name": "edge_reroute_v1_ring 结算顺序",
+      "ok": true,
+      "detail": "order=['A', 'B', 'C', 'D']"
+    },
+    {
+      "name": "edge_reroute_v1_ring 逐事件独立复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "edge_reroute_v1_ring 总分=逐区之和",
+      "ok": true,
+      "detail": "{'红': 13, '蓝': 10} vs {'红': 13, '蓝': 10}"
+    },
+    {
+      "name": "edge_reroute_v2_reroute 总分",
+      "ok": true,
+      "detail": "engine={'红': 8, '蓝': 10} expect={'红': 8, '蓝': 10}"
+    },
+    {
+      "name": "edge_reroute_v2_reroute 名次",
+      "ok": true,
+      "detail": "engine=['蓝', '红'] expect=['蓝', '红']"
+    },
+    {
+      "name": "edge_reroute_v2_reroute 终局计分格",
+      "ok": true,
+      "detail": "engine=[('A', 'scored', '蓝', 5, 1, False, None), ('A', 'scored', '红', 3, 2, False, None), ('B', 'empty', None, None, None, None, None), ('C', 'scored', '红', 5, 1, False, None), ('D', 'scored', '蓝', 5, 1, False, None)] expect=[('A', 'scored', '蓝', 5, 1, False, None), ('A', 'scored', '红', 3, 2, False, None), ('B', 'empty', None, None, None, None, None), ('C', 'scored', '红', 5, 1, False, None), ('D', 'scored', '蓝', 5, 1, False, None)]"
+    },
+    {
+      "name": "edge_reroute_v2_reroute 结算顺序",
+      "ok": true,
+      "detail": "order=['A', 'B', 'C', 'D']"
+    },
+    {
+      "name": "edge_reroute_v2_reroute 逐事件独立复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "edge_reroute_v2_reroute 总分=逐区之和",
+      "ok": true,
+      "detail": "{'红': 8, '蓝': 10} vs {'红': 8, '蓝': 10}"
+    },
+    {
+      "name": "two_region_double_flip 总分",
+      "ok": true,
+      "detail": "engine={'红': 13, '蓝': 11} expect={'红': 13, '蓝': 11}"
+    },
+    {
+      "name": "two_region_double_flip 名次",
+      "ok": true,
+      "detail": "engine=['红', '蓝'] expect=['红', '蓝']"
+    },
+    {
+      "name": "two_region_double_flip 终局计分格",
+      "ok": true,
+      "detail": "engine=[('A', 'scored', '红', 5, 1, False, None), ('A', 'scored', '蓝', 3, 2, False, None), ('B', 'scored', '红', 4, 1, True, None), ('B', 'scored', '蓝', 4, 1, True, None), ('C', 'scored', '红', 4, 1, True, None), ('C', 'scored', '蓝', 4, 1, True, None), ('D', 'empty', None, None, None, None, None)] expect=[('A', 'scored', '红', 5, 1, False, None), ('A', 'scored', '蓝', 3, 2, False, None), ('B', 'scored', '红', 4, 1, True, None), ('B', 'scored', '蓝', 4, 1, True, None), ('C', 'scored', '红', 4, 1, True, None), ('C', 'scored', '蓝', 4, 1, True, None), ('D', 'empty', None, None, None, None, None)]"
+    },
+    {
+      "name": "two_region_double_flip 结算顺序",
+      "ok": true,
+      "detail": "order=['A', 'B', 'C', 'D']"
+    },
+    {
+      "name": "two_region_double_flip 逐事件独立复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two_region_double_flip 总分=逐区之和",
+      "ok": true,
+      "detail": "{'红': 13, '蓝': 11} vs {'红': 13, '蓝': 11}"
+    },
+    {
+      "name": "two_region_lead 总分",
+      "ok": true,
+      "detail": "engine={'红': 13, '蓝': 13} expect={'红': 13, '蓝': 13}"
+    },
+    {
+      "name": "two_region_lead 名次",
+      "ok": true,
+      "detail": "engine=['红', '蓝'] expect=['红', '蓝']"
+    },
+    {
+      "name": "two_region_lead 结算顺序",
+      "ok": true,
+      "detail": "order=['A', 'B', 'C', 'D']"
+    },
+    {
+      "name": "two_region_lead 逐事件独立复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two_region_lead 总分=逐区之和",
+      "ok": true,
+      "detail": "{'红': 13, '蓝': 13} vs {'红': 13, '蓝': 13}"
+    },
+    {
+      "name": "two_region_lead 路由 split",
+      "ok": true,
+      "detail": "totals={'红': 13, '蓝': 13} ranking=['红', '蓝']"
+    },
+    {
+      "name": "two_region_lead/split 逐事件复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two_region_lead 路由 incumbent",
+      "ok": true,
+      "detail": "totals={'红': 13, '蓝': 13} ranking=['红', '蓝']"
+    },
+    {
+      "name": "two_region_lead/incumbent 逐事件复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two_region_lead/incumbent 高亮格 A/红",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two_region_lead/incumbent 高亮格 A/蓝",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two_region_lead/incumbent 高亮格 B/蓝",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two_region_lead/incumbent 高亮格 B/红",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two_region_lead 路由 adjacent",
+      "ok": true,
+      "detail": "totals={'红': 13, '蓝': 13} ranking=['红', '蓝']"
+    },
+    {
+      "name": "two_region_lead/adjacent 逐事件复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two_region_lead/adjacent 结算顺序",
+      "ok": true,
+      "detail": "order=['D', 'A', 'C', 'B']"
+    },
+    {
+      "name": "action_order XY 顺序账单",
+      "ok": true,
+      "detail": "totals={'红': 18, '蓝': 11} ranking=['红', '蓝'] expect={'totals': {'红': 18, '蓝': 11}, 'ranking': ['红', '蓝']}"
+    },
+    {
+      "name": "action_order/XY 逐事件复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "action_order YX 顺序账单",
+      "ok": true,
+      "detail": "totals={'红': 16, '蓝': 13} ranking=['红', '蓝'] expect={'totals': {'红': 16, '蓝': 13}, 'ranking': ['红', '蓝']}"
+    },
+    {
+      "name": "action_order/YX 逐事件复算",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平票对 prefix_ops 逐行动相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平票对 final_hand 相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "平票对 起点棋子数完全相同",
+      "ok": true,
+      "detail": "keep={'红': 2, '蓝': 5} wait={'红': 2, '蓝': 5} fp={'红': 2, '蓝': 5}"
+    },
+    {
+      "name": "平票对 起点试算分数=指纹",
+      "ok": true,
+      "detail": "preview={'红': 5, '蓝': 15} fp={'红': 5, '蓝': 15}"
+    },
+    {
+      "name": "平票对 两份指纹一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "战局乙 B 先于 A 结算",
+      "ok": true,
+      "detail": "order=['B', 'A', 'C', 'D']"
+    },
+    {
+      "name": "战局乙 A/B 同一快照",
+      "ok": true,
+      "detail": "snap=1/1"
+    },
+    {
+      "name": "边缘对 prefix_ops 逐行动相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "边缘对 起点棋子数相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "边缘对 起点试算 红5:蓝10",
+      "ok": true,
+      "detail": "preview={'红': 5, '蓝': 10}"
+    },
+    {
+      "name": "两版地图只替换一条边",
+      "ok": true,
+      "detail": "old_only={('A', 'B')} new_only={('A', 'C')}"
+    },
+    {
+      "name": "两版地图均四区连通",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 拒绝已删除的 A-B 边",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "源件构建 v1 与提交地图一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "源件+补丁构建 v2 与提交地图一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "双区翻转前 A 平票/B 蓝多数",
+      "ok": true,
+      "detail": "holders={'A': None, 'B': '蓝', 'C': None, 'D': None}"
+    },
+    {
+      "name": "双区翻转后 A 红多数/B 平票",
+      "ok": true,
+      "detail": "holders={'A': '红', 'B': None, 'C': None, 'D': None}"
+    }
+  ],
+  "ok": true,
+  "handcalc_blocks": 46
+}

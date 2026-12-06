@@ -1,0 +1,61 @@
+{
+  "schema": "area-majority-battle/v1",
+  "id": "two_region_double_flip",
+  "title": "用例 · 一项行动同时改变两个区的多数",
+  "kind": "double_flip",
+  "map_id": "island_v1_ring",
+  "players": ["红", "蓝"],
+  "phase_tables": [[5, 3]],
+  "mode": "frozen",
+  "tie_policy": "split",
+  "adjacent_links": {},
+  "open_at": "penultimate_hand",
+  "narrative": "倒数第二手局面：A 为红蓝各 1 的平票；B 为红 1 蓝 2（蓝独占多数）；C 为红蓝各 1 的平票；D 空。最后一手红方在 A-B 桥放共享棋子，共享子对 A、B 各计 1 影响力：A 由平票变为红多数（1:1→2:1），B 由蓝多数变为平票（1:2→2:2）。同一项行动让两个区的多数状态同时改变。手算终局 红13 : 蓝11，名次逆转。",
+  "start_fingerprint": {
+    "prefix_turns": 7,
+    "piece_counts": {"红": 4, "蓝": 5},
+    "preview_totals_split": {"红": 11, "蓝": 13},
+    "preview_majority": {"A": null, "B": "蓝", "C": null, "D": null}
+  },
+  "prefix_ops": [
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "C"}
+  ],
+  "final_hand": {"player": "红", "type": "place_shared", "border": ["A", "B"]},
+  "tail_ops": [{"type": "end_scoring"}],
+  "full_ops": [
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "C"},
+    {"player": "红", "type": "place_shared", "border": ["A", "B"]},
+    {"type": "end_scoring"}
+  ],
+  "majority_flips": [
+    {"region": "A", "before": null, "after": "红", "before_influence": {"红": 1, "蓝": 1}, "after_influence": {"红": 2, "蓝": 1}},
+    {"region": "B", "before": "蓝", "after": null, "before_influence": {"红": 1, "蓝": 2}, "after_influence": {"红": 2, "蓝": 2}}
+  ],
+  "hand_bill": "hand_bills/two_region_double_flip.bill.json",
+  "expect": {
+    "totals": {"红": 13, "蓝": 11},
+    "ranking": ["红", "蓝"],
+    "settlement_order": ["A", "B", "C", "D"],
+    "grid_key": [
+      {"region": "A", "player": "红", "points": 5, "place": 1, "tied": false, "tie_break": null},
+      {"region": "A", "player": "蓝", "points": 3, "place": 2, "tied": false, "tie_break": null},
+      {"region": "B", "player": "红", "points": 4, "place": 1, "tied": true, "tie_break": null},
+      {"region": "B", "player": "蓝", "points": 4, "place": 1, "tied": true, "tie_break": null},
+      {"region": "C", "player": "红", "points": 4, "place": 1, "tied": true, "tie_break": null},
+      {"region": "C", "player": "蓝", "points": 4, "place": 1, "tied": true, "tie_break": null},
+      {"region": "D", "status": "empty"}
+    ]
+  }
+}

@@ -50,12 +50,25 @@ def main(argv=None):
     p = sub.add_parser("verify", help="用场景内人工标注的参照值校验引擎")
     p.add_argument("scenario")
 
+    p = sub.add_parser("branches", help="从倒数第二手前缀枚举合法末步分支并生成对照报告")
+    p.add_argument("scenario", nargs="?", help="战局 id；省略则生成战局包全量分支报告")
+    p.add_argument("--out", default=None)
+
     args = parser.parse_args(argv)
 
     if args.cmd == "serve":
         from .server import main as serve_main
 
         serve_main(args.port)
+    elif args.cmd == "branches":
+        from .branches import main as branches_main
+
+        branch_argv = []
+        if args.scenario:
+            branch_argv.append(args.scenario)
+        if args.out:
+            branch_argv.extend(["--out", args.out])
+        return branches_main(branch_argv)
     elif args.cmd == "derive":
         data = _load(args.scenario)
         engine = run_ops(data["ops"], data["players"], data["phase_tables"], args.mode)

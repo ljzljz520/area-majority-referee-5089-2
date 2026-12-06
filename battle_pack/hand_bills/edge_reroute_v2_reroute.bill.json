@@ -1,0 +1,35 @@
+{
+  "bill_id": "edge_reroute_v2_reroute.bill",
+  "scenario_id": "edge_reroute_v2_reroute",
+  "map_id": "island_v2_reroute",
+  "one_input_change": "edges: [A-B,B-C,C-D,D-A] → [A-C,B-C,C-D,D-A]（只替换一条邻接边）",
+  "table": [5, 3],
+  "rule": "frozen + split：改边后的新版本图按同一规则终局结算",
+  "start_bill": {
+    "prefix_ops": 4,
+    "piece_counts": {"红": 1, "蓝": 3},
+    "totals": {"红": 5, "蓝": 10},
+    "ranking": ["蓝", "红"],
+    "note": "前缀与版图一逐行动相同，开局分数与棋子数完全相同"
+  },
+  "final_regions": [
+    {"region": "A", "influence": {"蓝": 2, "红": 1}, "changed_by_final": "红在新边 A-C 放共享，A 获得红+1",
+     "formula": "A=蓝2区域子 vs 红1(A-C桥共享) → 蓝5，红3（与版图一 A 相同，因 A 是两条边的公共端点）",
+     "awards": [{"player": "蓝", "points": 5, "place": 1}, {"player": "红", "points": 3, "place": 2}]},
+    {"region": "C", "influence": {"红": 2}, "changed_by_final": "A-C 桥红共享计入 C，C 由红1变红2",
+     "formula": "C=红1区域子+红1桥共享=红2 → 红5",
+     "awards": [{"player": "红", "points": 5, "place": 1}]},
+    {"region": "B", "influence": {}, "changed_by_final": "旧边 A-B 已不存在，末手不再牵动 B",
+     "formula": "B 空区 → 无人获奖",
+     "awards": []},
+    {"region": "D", "influence": {"蓝": 1}, "unchanged": true,
+     "formula": "D 蓝1 → 蓝5",
+     "awards": [{"player": "蓝", "points": 5, "place": 1}]}
+  ],
+  "totals": {"红": 8, "蓝": 10},
+  "arithmetic": "红=A3+C5=8；蓝=A5+D5=10",
+  "ranking": ["蓝", "红"],
+  "reversal": "不发生：开局与终局都是 蓝第1（10:8）",
+  "affected_regions": ["A", "C"],
+  "cross_board_lesson": "同一开局、同一玩家意图（红在改动边上放共享），仅一条邻接边不同：受牵连区域从 {A,B} 变为 {A,C}，终局总分从 13:10（红逆转）变为 8:10（蓝保位）"
+}

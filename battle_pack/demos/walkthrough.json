@@ -1,0 +1,199 @@
+{
+  "schema": "area-majority-walkthrough/v1",
+  "title": "地图与边缘战局包 · 逐步操作演示脚本（与 scripts/desktop_acceptance.mjs 一一对应）",
+  "purpose": "解释平票对名次的影响；演示从倒数第二手开局、两种平票结算、一条邻接边改动的重算、终局行动重排与独立手算核对。",
+  "updated": "2026-12-06",
+  "entrypoints": {
+    "main": "http://127.0.0.1:8000/",
+    "workbench": "http://127.0.0.1:8000/battle",
+    "api_map": "http://127.0.0.1:8000/api/map",
+    "api_state": "http://127.0.0.1:8000/api/state"
+  },
+  "preconditions": {
+    "server": "cd /workspace && /usr/bin/python3 -m area_majority serve --port 8000",
+    "headless_browser_run": "LD_LIBRARY_PATH=/tmp/pw-libs/root/lib/aarch64-linux-gnu:/tmp/pw-libs/root/usr/lib/aarch64-linux-gnu PLAYWRIGHT_ROOT=/tmp/pw BASE_URL=http://127.0.0.1:8000 node scripts/desktop_acceptance.mjs",
+    "note": "本容器无显示与 CJK 字体；验收用无头 Chromium + Playwright 真实点击，断言读取 DOM 中的真实中文文本，截图用于核对版式/地图/配色。有桌面环境时直接运行 scripts/launch_virtual_desktop.sh。"
+  },
+  "reports": {
+    "desktop": "battle_pack/acceptance/desktop_report.json",
+    "api": "battle_pack/acceptance/api_acceptance_report.json",
+    "pack": "battle_pack/acceptance/pack_check_report.json",
+    "branches": "battle_pack/branches/branch_report.json",
+    "screenshots_dir": "battle_pack/acceptance/screenshots"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "name": "打开主入口并渲染四区手绘岛图",
+      "surface": "main",
+      "actions": ["goto /", "wait #map path", "wait mapBadge 含 island_v1_ring"],
+      "asserts": ["#map path 数量 > 8", "徽章含 island_v1_ring", "三玩家 红/蓝/黄 与分值表 [5,3,1] 出现"],
+      "screenshot": "battle_pack/acceptance/screenshots/01_main_loaded.png"
+    },
+    {
+      "id": 2,
+      "name": "只改一处输入：主入口切换 v2 改边地图（AB→AC）",
+      "surface": "main",
+      "actions": ["select #mapSelect = island_v2_reroute", "click #btnMapLoad"],
+      "asserts": ["徽章含 island_v2_reroute", "#map [data-border=A-C] 存在", "#map [data-border=A-B] 不存在"],
+      "screenshot": "battle_pack/acceptance/screenshots/02_main_map_v2_one_edge.png",
+      "map_input_change": "battle_pack/source/edge_edit_AB_to_AC.json：change_edge old=[A,B] new={a:A,b:C,point:[398,300]}"
+    },
+    {
+      "id": 3,
+      "name": "主入口载入改边对 v1 残局并执行末手+结算（红13:蓝10 逆转）",
+      "surface": "main",
+      "actions": ["select #battleSelect = edge_reroute_v1_ring", "click #btnLoadBattle", "click #btnFinalSettle"],
+      "asserts": ["#battleInfo 显示且含“环边版”", "#map [data-border=A-B] 存在", "#totals 含 13、10 且名次 红 > 蓝", "#grid 含 北岬/南礁"],
+      "screenshot": "battle_pack/acceptance/screenshots/03_main_edge_v1_final.png"
+    },
+    {
+      "id": 4,
+      "name": "主入口并排核对改边两版图与逆转链",
+      "surface": "main",
+      "actions": ["click .cmpBtns button[data-pair=edge]"],
+      "asserts": ["#compareBox 含“名次逆转链”与 A-C", "两侧 .cmp-side 数量=2", "文本含 13 与 8"],
+      "screenshot": "battle_pack/acceptance/screenshots/04_main_compare_edge.png"
+    },
+    {
+      "id": 5,
+      "name": "主入口并排核对平票裁定对（10:13 与 8:15）",
+      "surface": "main",
+      "actions": ["click .cmpBtns button[data-pair=tie]"],
+      "asserts": ["#compareBox 同时含“即时控制者”“邻区联动”", "含 10/13/8/15"],
+      "screenshot": "battle_pack/acceptance/screenshots/05_main_compare_tie.png"
+    },
+    {
+      "id": 6,
+      "name": "打开 /battle 战局工作台",
+      "surface": "workbench",
+      "actions": ["goto /battle"],
+      "asserts": ["#scenarioSelect option 数量=7"],
+      "screenshot": "battle_pack/acceptance/screenshots/06_battle_home.png"
+    },
+    {
+      "id": 7,
+      "name": "战局甲：载入平票残局停在倒数第二手（棋子 红2蓝5）",
+      "surface": "workbench",
+      "actions": ["select #scenarioSelect = tie_keep_incumbent", "click [data-load-battle]"],
+      "asserts": ["#statusLine 含“倒数第二手”", "#fingerprint 含 棋子数{\"红\":2,\"蓝\":5}", "#fingerprint 含 split试算总分{\"红\":5,\"蓝\":15}", "地图上存在边界共享子圆"],
+      "screenshot": "battle_pack/acceptance/screenshots/07_battle_tie_penultimate.png"
+    },
+    {
+      "id": 8,
+      "name": "战局甲：执行末手+incumbent 结算 → 红10:蓝13，A 红保留 5 分",
+      "surface": "workbench",
+      "actions": ["click [data-final-settle]"],
+      "asserts": ["#totalsBox 含 10、13 且名次 蓝 > 红", "#gridBox 含“即时控制者保留”与 北岬", "#billBox 含“手算汇总”、10、13"],
+      "expected_bill": "红=A5+C5=10；蓝=A3+B5+D5=13",
+      "screenshot": "battle_pack/acceptance/screenshots/08_battle_tie_incumbent_final.png"
+    },
+    {
+      "id": 9,
+      "name": "战局乙：同起点 adjacent 结算 → 红8:蓝15，B 先于 A",
+      "surface": "workbench",
+      "actions": ["select #scenarioSelect = tie_wait_adjacent", "click [data-load-battle]", "click [data-final-settle]"],
+      "asserts": ["#totalsBox 含 8、15 且名次 蓝 > 红", "#gridBox 含“邻区联动重算”", "东湾(B) 行在 北岬(A) 行之前"],
+      "expected_bill": "红=A3+C5=8；蓝=A5+B5+D5=15；结算顺序 B→A→C→D",
+      "screenshot": "battle_pack/acceptance/screenshots/09_battle_tie_adjacent_final.png"
+    },
+    {
+      "id": 10,
+      "name": "工作台并排核对平票裁定对",
+      "surface": "workbench",
+      "actions": ["click [data-compare=tie]"],
+      "asserts": [".cmp-side 数量=2", "#compareBox 含 10/13 与 8/15"],
+      "screenshot": "battle_pack/acceptance/screenshots/10_battle_compare_tie.png"
+    },
+    {
+      "id": 11,
+      "name": "两区并列领先：split 路由 → 13:13，A/B 各 4:4 平分",
+      "surface": "workbench",
+      "actions": ["select #scenarioSelect = two_region_lead", "click [data-load-battle]", "click [data-route=split]"],
+      "asserts": ["#routeCard 可见", "#totalsBox 归一化文本含 红13 与 蓝13", "#gridBox 含并列标记“是”", "4 分单元格至少 4 个"],
+      "screenshot": "battle_pack/acceptance/screenshots/11_battle_two_lead_split.png"
+    },
+    {
+      "id": 12,
+      "name": "两区并列领先：incumbent 路由 → A 红5/B 蓝5 保留地块",
+      "surface": "workbench",
+      "actions": ["click [data-route=incumbent]"],
+      "asserts": ["#gridBox 含“即时控制者保留”", "#totalsBox 含 红13 与 蓝13"],
+      "cell_expect": {"A": {"红": 5, "蓝": 3}, "B": {"蓝": 5, "红": 3}},
+      "screenshot": "battle_pack/acceptance/screenshots/12_battle_two_lead_incumbent.png"
+    },
+    {
+      "id": 13,
+      "name": "两区并列领先：adjacent 路由结算顺序 D→A→C→B",
+      "surface": "workbench",
+      "actions": ["click [data-route=adjacent]"],
+      "asserts": ["#gridBox 含“邻区联动重算”", "网格区域行顺序为 西林(D)、北岬(A)、南礁(C)、东湾(B)"],
+      "links": {"A": "D", "B": "C"},
+      "screenshot": "battle_pack/acceptance/screenshots/13_battle_two_lead_adjacent.png"
+    },
+    {
+      "id": 14,
+      "name": "工作台并排核对改边两版图（逆转链）",
+      "surface": "workbench",
+      "actions": ["click [data-compare=edge]"],
+      "asserts": ["#compareBox 含“名次逆转”、A-C、AB", ".cmp-side 数量=2"],
+      "expected": "v1 红13:蓝10（红逆转第一）；v2 红8:蓝10（蓝第一）",
+      "screenshot": "battle_pack/acceptance/screenshots/14_battle_compare_edge.png"
+    },
+    {
+      "id": 15,
+      "name": "双区翻转残局实跑 + 并排核对（一项行动改两区多数）",
+      "surface": "workbench",
+      "actions": ["select #scenarioSelect = two_region_double_flip", "click [data-load-battle]", "click [data-final-settle]", "click [data-compare=double_flip]"],
+      "asserts": ["#totalsBox 含 红13 与 蓝11", "#gridBox 含“空区”（D）", "#compareBox 含“一项行动改变两个区”"],
+      "flip": "同一手“红在 A-B 桥放共享子”对桥两端各计 1 影响力：A 行动前 红1:蓝1 平票(各4) → 行动后 红2:蓝1（红独占，5/3）；B 行动前 红1:蓝2（蓝独占，蓝5/红3）→ 行动后 红2:蓝2 平票(各4)。一手改变两个区的多数归属。",
+      "screenshot": "battle_pack/acceptance/screenshots/15_battle_double_flip.png"
+    },
+    {
+      "id": 16,
+      "name": "重排队列 XY 复演 → 红18:蓝11 且事件账单核对一致",
+      "surface": "workbench",
+      "actions": ["select #scenarioSelect = action_order_reorder", "click [data-load-battle]", "click [data-order=XY]"],
+      "asserts": ["#eventBillBox 含“核对一致”", "#totalsBox 含 红18、蓝11、红>蓝", "#eventBillBox table tr 数量=5（表头+4 事件）"],
+      "screenshot": "battle_pack/acceptance/screenshots/16_battle_reorder_XY.png"
+    },
+    {
+      "id": 17,
+      "name": "重排队列 YX 复演 → 红16:蓝13",
+      "surface": "workbench",
+      "actions": ["click [data-order=YX]"],
+      "asserts": ["#totalsBox 归一化含 红16、蓝13", "#eventBillBox 含“核对一致”"],
+      "screenshot": "battle_pack/acceptance/screenshots/17_battle_reorder_YX.png"
+    },
+    {
+      "id": 18,
+      "name": "用 ↑/↓ 把队列调成 Y→X 并自定义复演",
+      "surface": "workbench",
+      "actions": ["click [data-move-down=X]", "click [data-run-queue]"],
+      "asserts": ["#eventBillBox 含“Y → X”", "#totalsBox 含 红16、蓝13"],
+      "screenshot": "battle_pack/acceptance/screenshots/18_battle_reorder_custom_queue.png"
+    },
+    {
+      "id": 19,
+      "name": "分支报告面板：同分异路作为反推欠定证据",
+      "surface": "workbench",
+      "actions": ["click [data-compare=branch]"],
+      "asserts": ["#compareBox table tr 数量 >= 7", "文本含“欠定”与 tie_keep_incumbent"],
+      "evidence": {
+        "tie_keep_incumbent": "35 分支，预期 10:13，另有 2 个不同末步得到同一总分",
+        "tie_wait_adjacent": "35 分支，另有 10 个同分异路",
+        "edge_reroute_v2_reroute": "34 分支，另有 2 个同分异路（红 A 放棋子 / 红 A-C 桥共享均 8:10）"
+      },
+      "screenshot": "battle_pack/acceptance/screenshots/19_battle_branch_evidence.png"
+    },
+    {
+      "id": 20,
+      "name": "浏览器控制台无未捕获错误",
+      "surface": "global",
+      "actions": ["汇总 pageerror 与 console.error"],
+      "asserts": ["page_errors=[]", "console_errors=[]（favicon 除外）"],
+      "screenshot": "battle_pack/acceptance/screenshots/20_final.png"
+    }
+  ],
+  "result_2026_12_06": {"passed": 20, "total": 20, "ok": true, "report": "battle_pack/acceptance/desktop_report.json"}
+}

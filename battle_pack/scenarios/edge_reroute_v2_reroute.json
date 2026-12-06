@@ -1,0 +1,61 @@
+{
+  "schema": "area-majority-battle/v1",
+  "id": "edge_reroute_v2_reroute",
+  "title": "收官版图二 · 改边版（A-B 改为 A-C）",
+  "kind": "edge_pair",
+  "pair_id": "edge_reroute_pair",
+  "map_id": "island_v2_reroute",
+  "players": ["红", "蓝"],
+  "phase_tables": [[5, 3]],
+  "mode": "frozen",
+  "tie_policy": "split",
+  "adjacent_links": {},
+  "open_at": "penultimate_hand",
+  "narrative": "作者只改地图源件的一处输入：把邻接边 A-B 替换为对角线 A-C（四区仍连通）。倒数第二手前缀与版图一逐行动相同（红1子、蓝3子，试算 红5:蓝10）。同一作者意图的最后一手必须改投新边 A-C 的桥点：红在 A-C 放共享棋子，牵动 A、C 而非 A、B。终局 红8 : 蓝10，蓝保住第 1，逆转不发生。与版图一并排核对计分格，可直接看到一条边如何改变受牵连区域与最终名次。",
+  "start_fingerprint": {
+    "prefix_turns": 4,
+    "piece_counts": {"红": 1, "蓝": 3},
+    "preview_totals_split": {"红": 5, "蓝": 10},
+    "preview_ranking": ["蓝", "红"],
+    "note": "与 edge_reroute_v1_ring 的前缀逐行动相同，两局当前分数与棋子数完全相同"
+  },
+  "prefix_ops": [
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "D"}
+  ],
+  "final_hand": {"player": "红", "type": "place_shared", "border": ["A", "C"]},
+  "tail_ops": [{"type": "end_scoring"}],
+  "full_ops": [
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "D"},
+    {"player": "红", "type": "place_shared", "border": ["A", "C"]},
+    {"type": "end_scoring"}
+  ],
+  "affected_regions_after_final": ["A", "C"],
+  "recompute": [
+    {"region": "A", "before_influence": {"蓝": 2}, "after_influence": {"蓝": 2, "红": 1},
+     "before_awards": [{"player": "蓝", "points": 5}], "after_awards": [{"player": "蓝", "points": 5, "place": 1}, {"player": "红", "points": 3, "place": 2}]},
+    {"region": "C", "before_influence": {"红": 1}, "after_influence": {"红": 2},
+     "before_awards": [{"player": "红", "points": 5}], "after_awards": [{"player": "红", "points": 5, "place": 1}]}
+  ],
+  "hand_bill": "hand_bills/edge_reroute_v2_reroute.bill.json",
+  "expect": {
+    "totals": {"红": 8, "蓝": 10},
+    "ranking": ["蓝", "红"],
+    "reversal_vs_start": false,
+    "settlement_order": ["A", "B", "C", "D"],
+    "nonempty_settlement_order": ["A", "C", "D"],
+    "empty_regions": ["B"],
+    "grid_key": [
+      {"region": "A", "player": "蓝", "points": 5, "place": 1, "tied": false, "tie_break": null},
+      {"region": "A", "player": "红", "points": 3, "place": 2, "tied": false, "tie_break": null},
+      {"region": "C", "player": "红", "points": 5, "place": 1, "tied": false, "tie_break": null},
+      {"region": "D", "player": "蓝", "points": 5, "place": 1, "tied": false, "tie_break": null},
+      {"region": "B", "status": "empty"}
+    ]
+  }
+}

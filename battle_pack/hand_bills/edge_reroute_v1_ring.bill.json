@@ -1,0 +1,39 @@
+{
+  "bill_id": "edge_reroute_v1_ring.bill",
+  "scenario_id": "edge_reroute_v1_ring",
+  "map_id": "island_v1_ring",
+  "table": [5, 3],
+  "rule": "frozen + split：终局同一快照逐区结算；平票平分 (5+3)//2=4",
+  "start_bill": {
+    "prefix_ops": 4,
+    "piece_counts": {"红": 1, "蓝": 3},
+    "regions": [
+      {"region": "A", "influence": {"蓝": 2}, "awards": [{"player": "蓝", "points": 5, "place": 1}], "formula": "A 蓝2 → 蓝5"},
+      {"region": "B", "influence": {}, "awards": [], "formula": "B 空区 0"},
+      {"region": "C", "influence": {"红": 1}, "awards": [{"player": "红", "points": 5, "place": 1}], "formula": "C 红1 → 红5"},
+      {"region": "D", "influence": {"蓝": 1}, "awards": [{"player": "蓝", "points": 5, "place": 1}], "formula": "D 蓝1 → 蓝5"}
+    ],
+    "totals": {"红": 5, "蓝": 10},
+    "ranking": ["蓝", "红"],
+    "note": "倒数第二手开局时蓝领先 5:10"
+  },
+  "final_regions": [
+    {"region": "A", "influence": {"蓝": 2, "红": 1}, "changed_by_final": "红在 A-B 放共享，A 获得红+1",
+     "formula": "A=蓝2区域子 vs 红1(桥共享) → 蓝第1名5，红第2名3",
+     "awards": [{"player": "蓝", "points": 5, "place": 1}, {"player": "红", "points": 3, "place": 2}]},
+    {"region": "B", "influence": {"红": 1}, "changed_by_final": "A-B 桥红共享计入 B",
+     "formula": "B 原本空区，现仅红1桥共享 → 红独占5",
+     "awards": [{"player": "红", "points": 5, "place": 1}]},
+    {"region": "C", "influence": {"红": 1}, "unchanged": true,
+     "formula": "C 红1 → 红5",
+     "awards": [{"player": "红", "points": 5, "place": 1}]},
+    {"region": "D", "influence": {"蓝": 1}, "unchanged": true,
+     "formula": "D 蓝1 → 蓝5",
+     "awards": [{"player": "蓝", "points": 5, "place": 1}]}
+  ],
+  "totals": {"红": 13, "蓝": 10},
+  "arithmetic": "红=A3+B5+C5=13；蓝=A5+D5=10",
+  "ranking": ["红", "蓝"],
+  "reversal": "开局 蓝10:红5 蓝第1 → 末手后 红13:蓝10 红第1，名次逆转",
+  "affected_regions": ["A", "B"]
+}

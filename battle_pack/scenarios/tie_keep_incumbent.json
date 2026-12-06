@@ -1,0 +1,56 @@
+{
+  "schema": "area-majority-battle/v1",
+  "id": "tie_keep_incumbent",
+  "title": "战局甲 · 平票按即时控制者保留地块",
+  "kind": "tie_ruling",
+  "map_id": "island_v1_ring",
+  "players": ["红", "蓝"],
+  "phase_tables": [[5, 3]],
+  "mode": "frozen",
+  "tie_policy": "incumbent",
+  "adjacent_links": {},
+  "open_at": "penultimate_hand",
+  "narrative": "倒数第二手时，蓝方已在 A-B 桥放共享棋子、在东湾 B 放两枚棋子、在西林 D 放两枚棋子；红方占南礁 C 两枚。最后一手红方在北岬 A 放棋子，使 A 区形成 红1区域子 + 蓝1桥共享 的平票。甲裁判规则：平票不平分，由最近一次触碰 A 区的即时控制者（红方最后落子）独占北岬首位 5 分，蓝方取次位 3 分。",
+  "start_fingerprint": {
+    "prefix_turns": 7,
+    "piece_counts": {"红": 2, "蓝": 5},
+    "preview_totals_split": {"红": 5, "蓝": 15},
+    "note": "与 tie_wait_adjacent 的前缀逐行动相同，故两局当前棋子数与试算分数完全相同（A 仅蓝桥子计 5，B 蓝3计5，C 红2计5，D 蓝2计5）"
+  },
+  "prefix_ops": [
+    {"player": "蓝", "type": "place_shared", "border": ["A", "B"]},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "D"},
+    {"player": "蓝", "type": "place_piece", "region": "D"}
+  ],
+  "final_hand": {"player": "红", "type": "place_piece", "region": "A"},
+  "tail_ops": [{"type": "end_scoring"}],
+  "full_ops": [
+    {"player": "蓝", "type": "place_shared", "border": ["A", "B"]},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "D"},
+    {"player": "蓝", "type": "place_piece", "region": "D"},
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"type": "end_scoring"}
+  ],
+  "affected_regions_after_final": ["A"],
+  "hand_bill": "hand_bills/tie_keep_incumbent.bill.json",
+  "expect": {
+    "totals": {"红": 10, "蓝": 13},
+    "ranking": ["蓝", "红"],
+    "settlement_order": ["A", "B", "C", "D"],
+    "grid_key": [
+      {"region": "A", "player": "红", "points": 5, "place": 1, "tied": true, "tie_break": "incumbent"},
+      {"region": "A", "player": "蓝", "points": 3, "place": 2, "tied": true, "tie_break": "incumbent"},
+      {"region": "B", "player": "蓝", "points": 5, "place": 1, "tied": false, "tie_break": null},
+      {"region": "C", "player": "红", "points": 5, "place": 1, "tied": false, "tie_break": null},
+      {"region": "D", "player": "蓝", "points": 5, "place": 1, "tied": false, "tie_break": null}
+    ]
+  }
+}

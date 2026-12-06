@@ -1,0 +1,59 @@
+{
+  "schema": "area-majority-battle/v1",
+  "id": "edge_reroute_v1_ring",
+  "title": "收官版图一 · 环边版（保留 A-B 邻接边）",
+  "kind": "edge_pair",
+  "pair_id": "edge_reroute_pair",
+  "map_id": "island_v1_ring",
+  "players": ["红", "蓝"],
+  "phase_tables": [[5, 3]],
+  "mode": "frozen",
+  "tie_policy": "split",
+  "adjacent_links": {},
+  "open_at": "penultimate_hand",
+  "narrative": "倒数第二手局面：A 北岬有蓝两枚、C 南礁有红一枚、D 西林有蓝一枚，B 东湾空。试算当前总分 红5 : 蓝10，蓝领先。最后一手红方在本版的 A-B 桥放共享棋子：一项行动同时牵动 A、B 两区。终局红 13 : 蓝 10，名次逆转为 红 > 蓝。",
+  "start_fingerprint": {
+    "prefix_turns": 4,
+    "piece_counts": {"红": 1, "蓝": 3},
+    "preview_totals_split": {"红": 5, "蓝": 10},
+    "preview_ranking": ["蓝", "红"],
+    "note": "与 edge_reroute_v2_reroute 的前缀逐行动相同，两局当前分数与棋子数完全相同"
+  },
+  "prefix_ops": [
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "D"}
+  ],
+  "final_hand": {"player": "红", "type": "place_shared", "border": ["A", "B"]},
+  "tail_ops": [{"type": "end_scoring"}],
+  "full_ops": [
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "D"},
+    {"player": "红", "type": "place_shared", "border": ["A", "B"]},
+    {"type": "end_scoring"}
+  ],
+  "affected_regions_after_final": ["A", "B"],
+  "recompute": [
+    {"region": "A", "before_influence": {"蓝": 2}, "after_influence": {"蓝": 2, "红": 1},
+     "before_awards": [{"player": "蓝", "points": 5}], "after_awards": [{"player": "蓝", "points": 5, "place": 1}, {"player": "红", "points": 3, "place": 2}]},
+    {"region": "B", "before_influence": {}, "after_influence": {"红": 1},
+     "before_awards": [], "after_awards": [{"player": "红", "points": 5, "place": 1}]}
+  ],
+  "hand_bill": "hand_bills/edge_reroute_v1_ring.bill.json",
+  "expect": {
+    "totals": {"红": 13, "蓝": 10},
+    "ranking": ["红", "蓝"],
+    "reversal_vs_start": true,
+    "settlement_order": ["A", "B", "C", "D"],
+    "grid_key": [
+      {"region": "A", "player": "蓝", "points": 5, "place": 1, "tied": false, "tie_break": null},
+      {"region": "A", "player": "红", "points": 3, "place": 2, "tied": false, "tie_break": null},
+      {"region": "B", "player": "红", "points": 5, "place": 1, "tied": false, "tie_break": null},
+      {"region": "C", "player": "红", "points": 5, "place": 1, "tied": false, "tie_break": null},
+      {"region": "D", "player": "蓝", "points": 5, "place": 1, "tied": false, "tie_break": null}
+    ]
+  }
+}

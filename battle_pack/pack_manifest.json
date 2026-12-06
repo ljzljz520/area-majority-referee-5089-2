@@ -1,0 +1,80 @@
+{
+  "package": "地图与边缘战局包",
+  "schema": "area-majority-battle-pack/v1",
+  "title": "四区连通手绘岛图 · 地图与边缘战局包",
+  "description": "图块源稿 + 逐步操作演示 + 可从倒数第二手开局的同分残局编辑资源；用一条邻接边的改动区分两种平票裁定与两种残局构造方法。",
+  "entry": {
+    "web": "python3 -m area_majority serve --port 8000 后打开 http://127.0.0.1:8000/ ；战局包工作台 http://127.0.0.1:8000/battle",
+    "desktop_launcher": "scripts/launch_virtual_desktop.sh",
+    "build_maps": "python3 tools/build_map.py",
+    "verify_pack": "python3 tools/verify_pack.py",
+    "browser_acceptance": "node scripts/desktop_acceptance.mjs"
+  },
+  "map_sources": {
+    "master_source": "battle_pack/source/map_source.json",
+    "edge_edit_patch": "battle_pack/source/edge_edit_AB_to_AC.json",
+    "built_maps": {
+      "island_v1_ring": "battle_pack/maps/island_v1_ring.json",
+      "island_v2_reroute": "battle_pack/maps/island_v2_reroute.json"
+    },
+    "tile_drafts": [
+      "battle_pack/source/tiles/island_v1_ring.svg",
+      "battle_pack/source/tiles/island_v2_reroute.svg"
+    ],
+    "single_input_change": {
+      "field": "edges[0]",
+      "old": ["A", "B"],
+      "new": ["A", "C"],
+      "unchanged": ["regions geometry", "names", "fills", "B-C", "C-D", "D-A"]
+    }
+  },
+  "scenarios": [
+    {"id": "tie_keep_incumbent", "file": "scenarios/tie_keep_incumbent.json", "bill": "hand_bills/tie_keep_incumbent.bill.json", "role": "平票裁定甲：即时控制者保留地块"},
+    {"id": "tie_wait_adjacent", "file": "scenarios/tie_wait_adjacent.json", "bill": "hand_bills/tie_wait_adjacent.bill.json", "role": "平票裁定乙：等相邻区结算后重算多数"},
+    {"id": "edge_reroute_v1_ring", "file": "scenarios/edge_reroute_v1_ring.json", "bill": "hand_bills/edge_reroute_v1_ring.bill.json", "role": "两张差一条边的收官版图之一（环边 AB，逆转）"},
+    {"id": "edge_reroute_v2_reroute", "file": "scenarios/edge_reroute_v2_reroute.json", "bill": "hand_bills/edge_reroute_v2_reroute.bill.json", "role": "两张差一条边的收官版图之二（改边 AC，不逆转）"},
+    {"id": "two_region_double_flip", "file": "scenarios/two_region_double_flip.json", "bill": "hand_bills/two_region_double_flip.bill.json", "role": "一项行动改变两个区的多数"},
+    {"id": "two_region_lead", "file": "scenarios/two_region_lead.json", "bill": "hand_bills/two_region_lead.bill.json", "role": "两区并列领先残局，可走出三种结算"},
+    {"id": "action_order_reorder", "file": "scenarios/action_order_reorder.json", "bill": "hand_bills/action_order_reorder.bill.json", "role": "终局行动重排：两种顺序两套账单"}
+  ],
+  "pairs": {
+    "tie_ruling_pair": {
+      "games": ["tie_keep_incumbent", "tie_wait_adjacent"],
+      "identical_start": "prefix_ops 逐行动相同；start_fingerprint 均为 棋子 红2蓝5、试算 红5:蓝15",
+      "different_ruling": "incumbent vs adjacent(A->B)",
+      "final_totals": {"tie_keep_incumbent": {"红": 10, "蓝": 13}, "tie_wait_adjacent": {"红": 8, "蓝": 15}}
+    },
+    "edge_reroute_pair": {
+      "boards": ["edge_reroute_v1_ring", "edge_reroute_v2_reroute"],
+      "identical_start": "prefix_ops 逐行动相同；start_fingerprint 均为 棋子 红1蓝3、试算 红5:蓝10",
+      "one_edge_diff": {"old": ["A", "B"], "new": ["A", "C"]},
+      "two_reproducible_sequences": ["full_ops of edge_reroute_v1_ring", "full_ops of edge_reroute_v2_reroute"],
+      "final_totals": {"edge_reroute_v1_ring": {"红": 13, "蓝": 10}, "edge_reroute_v2_reroute": {"红": 8, "蓝": 10}},
+      "ranking_reversal": {"start": ["蓝", "红"], "v1_final": ["红", "蓝"], "v2_final": ["蓝", "红"]}
+    },
+    "two_lead_settlements": {
+      "scenario": "two_region_lead",
+      "routes": ["split", "incumbent", "adjacent"]
+    },
+    "reorder_orders": {
+      "scenario": "action_order_reorder",
+      "orders": ["XY", "YX"],
+      "totals": {"XY": {"红": 18, "蓝": 11}, "YX": {"红": 16, "蓝": 13}}
+    }
+  },
+  "demos": {
+    "step_demo": "demos/step_demo.md",
+    "walkthrough": "demos/walkthrough.json",
+    "methodology": "demos/methodology.md",
+    "branch_report": "branches/branch_report.json"
+  },
+  "acceptance_checks": [
+    "总分可逐区独立复算（engine 汇总 == 逐区 resolve 之和 == 手算账单）",
+    "用例包含一项行动改变两个区的多数（two_region_double_flip）",
+    "两张收官版图只改地图源件一处输入（edges[0] AB->AC），终局计分格并排核对",
+    "两个平票战局起点分数与棋子数完全相同，裁定结果可复演",
+    "两区并列领先残局可走出两种结算（two_region_lead 的 split/incumbent 路由）",
+    "从可编辑源件构建 v2 新地图版本，在区域多数项目（Web + 无头浏览器）真实载入并交互验收",
+    "终局计分格在主入口 / 直接可见，战局工作台 /battle 提供并排核对与重排"
+  ]
+}

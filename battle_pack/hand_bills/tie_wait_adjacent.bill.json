@@ -1,0 +1,32 @@
+{
+  "bill_id": "tie_wait_adjacent.bill",
+  "scenario_id": "tie_wait_adjacent",
+  "table": [5, 3],
+  "rule": "adjacent：平票区先等联动邻区结算，取邻区独占多数持有者裁定平票首位",
+  "link": {"A": "B"},
+  "start": {"piece_counts": {"红": 2, "蓝": 5}, "score_preview": {"红": 5, "蓝": 15}},
+  "settlement_sequence": [
+    {"region": "B", "influence": {"蓝": 3}, "tie": false,
+     "formula": "先结算邻区 B：蓝2区域子+蓝1(A-B桥共享)=蓝3 → 蓝独占多数，持有者=蓝（同一快照）",
+     "awards": [{"player": "蓝", "points": 5, "place": 1}]},
+    {"region": "A", "influence": {"红": 1, "蓝": 1}, "tie": true, "neighbor_holder": "蓝",
+     "formula": "再重算 A：红1区域子 vs 蓝1桥共享=1:1；邻区 B 多数持有者为蓝且蓝在平票组内 → 蓝取首位5，红取次位3",
+     "awards": [{"player": "蓝", "points": 5, "place": 1}, {"player": "红", "points": 3, "place": 2}]},
+    {"region": "C", "influence": {"红": 2}, "tie": false,
+     "formula": "C=红2 → 红5",
+     "awards": [{"player": "红", "points": 5, "place": 1}]},
+    {"region": "D", "influence": {"蓝": 2}, "tie": false,
+     "formula": "D=蓝2 → 蓝5",
+     "awards": [{"player": "蓝", "points": 5, "place": 1}]}
+  ],
+  "final_regions": [
+    {"region": "A", "awards": [{"player": "蓝", "points": 5, "place": 1}, {"player": "红", "points": 3, "place": 2}]},
+    {"region": "B", "awards": [{"player": "蓝", "points": 5, "place": 1}]},
+    {"region": "C", "awards": [{"player": "红", "points": 5, "place": 1}]},
+    {"region": "D", "awards": [{"player": "蓝", "points": 5, "place": 1}]}
+  ],
+  "totals": {"红": 8, "蓝": 15},
+  "arithmetic": "红=A3+C5=8；蓝=A5+B5+D5=15",
+  "ranking": ["蓝", "红"],
+  "note": "与战局甲同一倒数第二手起点；甲裁定 A 归红（10:13），乙裁定 A 归蓝（8:15），平票对名次分数的影响逐格可核"
+}

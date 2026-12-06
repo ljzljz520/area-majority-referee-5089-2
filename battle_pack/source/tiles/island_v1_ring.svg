@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<rect width="800" height="600" fill="#bcd8e8"/>
+<path d="M68,96 C150,30 330,26 430,50 C560,20 720,70 748,180 C790,260 780,420 720,500 C640,580 400,586 260,560 C120,570 40,480 46,360 C20,240 30,150 68,96 Z" fill="#ead9ae" stroke="#c9b787" stroke-width="3"/>
+<path d="M225,175 Q400,165 575,180" fill="none" stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+<path d="M575,180 Q715,300 580,430" fill="none" stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+<path d="M580,430 Q400,500 225,430" fill="none" stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+<path d="M225,175 Q100,300 225,430" fill="none" stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+<path d="M118,128 C150,84 244,72 302,98 C348,120 362,178 332,222 C300,264 206,272 152,244 C106,218 92,166 118,128 Z" fill="#d3e8d7" stroke="#8a7a55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="225" y="175" font-size="22" text-anchor="middle" fill="#4a3f2a" font-family="KaiTi, STKaiti, serif">北岬</text>
+<path d="M452,110 C500,70 610,72 662,104 C706,132 716,196 684,238 C650,278 540,282 488,252 C442,225 420,150 452,110 Z" fill="#cfdff0" stroke="#8a7a55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="575" y="180" font-size="22" text-anchor="middle" fill="#4a3f2a" font-family="KaiTi, STKaiti, serif">东湾</text>
+<path d="M470,360 C520,326 630,324 682,356 C724,384 732,446 700,486 C664,524 548,528 496,498 C452,472 436,396 470,360 Z" fill="#f0dcc0" stroke="#8a7a55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="580" y="430" font-size="22" text-anchor="middle" fill="#4a3f2a" font-family="KaiTi, STKaiti, serif">南礁</text>
+<path d="M112,372 C150,330 254,322 308,350 C352,374 364,434 332,476 C298,514 196,520 146,490 C102,464 84,408 112,372 Z" fill="#e5d5ec" stroke="#8a7a55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="225" y="430" font-size="22" text-anchor="middle" fill="#4a3f2a" font-family="KaiTi, STKaiti, serif">西林</text>
+<circle cx="400" cy="165" r="17" fill="#fff7e0" stroke="#8a7a55" stroke-width="2"/>
+<text x="400" y="170" font-size="13" text-anchor="middle" fill="#6a5b3a" font-family="sans-serif">A-B</text>
+<circle cx="715" cy="300" r="17" fill="#fff7e0" stroke="#8a7a55" stroke-width="2"/>
+<text x="715" y="305" font-size="13" text-anchor="middle" fill="#6a5b3a" font-family="sans-serif">B-C</text>
+<circle cx="400" cy="500" r="17" fill="#fff7e0" stroke="#8a7a55" stroke-width="2"/>
+<text x="400" y="505" font-size="13" text-anchor="middle" fill="#6a5b3a" font-family="sans-serif">C-D</text>
+<circle cx="100" cy="300" r="17" fill="#fff7e0" stroke="#8a7a55" stroke-width="2"/>
+<text x="100" y="305" font-size="13" text-anchor="middle" fill="#6a5b3a" font-family="sans-serif">A-D</text>
+</svg>

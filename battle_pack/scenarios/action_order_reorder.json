@@ -1,0 +1,69 @@
+{
+  "schema": "area-majority-battle/v1",
+  "id": "action_order_reorder",
+  "title": "终局行动重排 · 同一队列两种顺序的手算账单",
+  "kind": "reorder",
+  "map_id": "island_v1_ring",
+  "players": ["红", "蓝"],
+  "phase_tables": [[5, 3]],
+  "mode": "immediate",
+  "tie_policy": "split",
+  "adjacent_links": {},
+  "open_at": "queue_editor",
+  "narrative": "逐区即时计分下，每次落子都会按当前快照结算并把分值入账。开局前缀已在 A 区形成 红1:蓝1 平票（红首落得 5 分、平票各得 4 分已入账）。终局队列有两个行动 X=红再向 A 落一子、Y=蓝再向 A 落一子：先 X 后 Y 时，X 后 A 为红多数（红5蓝3），Y 后回到 2:2 平票（各4），合计 红18:蓝11；先 Y 后 X 时，Y 后 A 为蓝多数（蓝5红3），X 后平票（各4），合计 红16:蓝13。玩家可在工作台上下重排队列，裁判按新顺序逐回合复演，用独立手算账单核对名次。",
+  "start_fingerprint": {
+    "prefix_turns": 2,
+    "piece_counts": {"红": 1, "蓝": 1},
+    "note": "前缀两次即时结算已入账：红 5+4=9，蓝 4"
+  },
+  "prefix_ops": [
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"}
+  ],
+  "reorder_queue": [
+    {"id": "X", "label": "红再落北岬 A", "op": {"player": "红", "type": "place_piece", "region": "A"}},
+    {"id": "Y", "label": "蓝再落北岬 A", "op": {"player": "蓝", "type": "place_piece", "region": "A"}}
+  ],
+  "tail_ops": [{"type": "end_scoring"}],
+  "orders": [
+    {
+      "order_id": "XY",
+      "label": "顺序一：X（红）→ Y（蓝）",
+      "queue_order": ["X", "Y"],
+      "full_ops": [
+        {"player": "红", "type": "place_piece", "region": "A"},
+        {"player": "蓝", "type": "place_piece", "region": "A"},
+        {"player": "红", "type": "place_piece", "region": "A"},
+        {"player": "蓝", "type": "place_piece", "region": "A"},
+        {"type": "end_scoring"}
+      ],
+      "expect": {"totals": {"红": 18, "蓝": 11}, "ranking": ["红", "蓝"]},
+      "event_bill": [
+        {"turn": 1, "after_influence": {"红": 1}, "awards": [{"player": "红", "points": 5}]},
+        {"turn": 2, "after_influence": {"红": 1, "蓝": 1}, "awards": [{"player": "红", "points": 4}, {"player": "蓝", "points": 4}]},
+        {"turn": 3, "after_influence": {"红": 2, "蓝": 1}, "awards": [{"player": "红", "points": 5}, {"player": "蓝", "points": 3}]},
+        {"turn": 4, "after_influence": {"红": 2, "蓝": 2}, "awards": [{"player": "红", "points": 4}, {"player": "蓝", "points": 4}]}
+      ]
+    },
+    {
+      "order_id": "YX",
+      "label": "顺序二：Y（蓝）→ X（红）",
+      "queue_order": ["Y", "X"],
+      "full_ops": [
+        {"player": "红", "type": "place_piece", "region": "A"},
+        {"player": "蓝", "type": "place_piece", "region": "A"},
+        {"player": "蓝", "type": "place_piece", "region": "A"},
+        {"player": "红", "type": "place_piece", "region": "A"},
+        {"type": "end_scoring"}
+      ],
+      "expect": {"totals": {"红": 16, "蓝": 13}, "ranking": ["红", "蓝"]},
+      "event_bill": [
+        {"turn": 1, "after_influence": {"红": 1}, "awards": [{"player": "红", "points": 5}]},
+        {"turn": 2, "after_influence": {"红": 1, "蓝": 1}, "awards": [{"player": "红", "points": 4}, {"player": "蓝", "points": 4}]},
+        {"turn": 3, "after_influence": {"红": 1, "蓝": 2}, "awards": [{"player": "蓝", "points": 5}, {"player": "红", "points": 3}]},
+        {"turn": 4, "after_influence": {"红": 2, "蓝": 2}, "awards": [{"player": "红", "points": 4}, {"player": "蓝", "points": 4}]}
+      ]
+    }
+  ],
+  "hand_bill": "hand_bills/action_order_reorder.bill.json"
+}

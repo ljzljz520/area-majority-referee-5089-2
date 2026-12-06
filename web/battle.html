@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%233d6fd9'/%3E%3C/svg%3E">
+<title>战局包工作台 · 地图与边缘战局</title>
+<style>
+  body { margin:0; font-family:"Kaiti SC","STKaiti","KaiTi",serif; background:#f4efe3; color:#3a3226; }
+  header { padding:10px 18px; background:#e7dcc2; border-bottom:2px solid #c9b787; }
+  h1 { font-size:20px; margin:0 0 8px; }
+  h2 { font-size:15px; margin:0 0 6px; border-bottom:1px dashed #b8a67a; padding-bottom:3px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:14px; }
+  button, select { font-family:inherit; font-size:14px; background:#fff7e0; border:1px solid #a08c5a;
+    border-radius:6px; padding:4px 10px; cursor:pointer; }
+  button:hover { background:#f3e6c0; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  a.btn { display:inline-block; font-size:14px; background:#e8d9b0; border:1px solid #a08c5a; border-radius:6px;
+    padding:4px 10px; color:#3a3226; text-decoration:none; }
+  main { display:flex; gap:14px; padding:14px 18px; align-items:flex-start; }
+  #mapWrap { flex:0 0 auto; }
+  svg { width:640px; max-width:56vw; background:#bcd8e8; border:3px solid #8a7a55; border-radius:10px; }
+  .rlabel { font-size:22px; text-anchor:middle; fill:#4a3f2a; pointer-events:none; }
+  .infl { font-size:13px; text-anchor:middle; fill:#6a5b3a; pointer-events:none; }
+  aside { flex:1; min-width:380px; display:flex; flex-direction:column; gap:12px; }
+  section.card { background:#fbf6e8; border:1px solid #c9b787; border-radius:8px; padding:8px 12px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th,td { border:1px solid #d8c9a0; padding:3px 6px; text-align:center; }
+  th { background:#efe3c2; }
+  .chip { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; }
+  .status { font-size:14px; color:#5a4a22; background:#f6ecd2; border:1px solid #d8c28a; border-radius:6px; padding:6px 10px; margin-top:8px; }
+  .narr { font-size:13px; line-height:1.55; color:#4d4128; }
+  .tag { display:inline-block; font-size:12px; background:#e8cf8f; border-radius:4px; padding:1px 7px; margin:2px 4px 2px 0; }
+  .cmp-sides { display:flex; gap:10px; flex-wrap:wrap; }
+  .cmp-side { flex:1; min-width:250px; border:1px solid #d8c9a0; border-radius:6px; padding:6px 8px; background:#fffdf5; }
+  .cmp-side h3 { font-size:13px; margin:0 0 4px; }
+  .cmp-totals { font-size:13px; margin-bottom:4px; }
+  tr.tb { background:#fff3d6; }
+  tr.flip { background:#e6f2e2; font-weight:bold; }
+  .arith { font-size:12px; color:#6a5b3a; margin-top:4px; line-height:1.5; }
+  .rev { margin-top:6px; font-size:13px; font-weight:bold; color:#8a4b1f; }
+  .queue-item { display:flex; gap:8px; align-items:center; padding:5px 8px; border:1px solid #d8c9a0;
+    border-radius:6px; margin:4px 0; background:#fffdf5; font-size:14px; }
+  .queue-item .qlabel { flex:1; }
+  .bill-formula { font-size:12px; color:#4d4128; margin:2px 0 6px; line-height:1.5; }
+  details { font-size:13px; }
+  summary { cursor:pointer; font-weight:bold; }
+  ol { margin:6px 0; padding-left:22px; line-height:1.6; }
+  .ok { color:#2e7d32; font-weight:bold; }
+  .bad { color:#b3261e; font-weight:bold; }
+</style>
+</head>
+<body>
+<header>
+  <h1>地图与边缘战局包 · 工作台
+    <a class="btn" href="/" style="float:right">返回区域多数主入口 ↗</a>
+  </h1>
+  <div class="bar">
+    <label>战局
+      <select id="scenarioSelect" data-testid="scenario-select"></select>
+    </label>
+    <button data-testid="load-battle" data-load-battle>载入到倒数第二手</button>
+    <span id="scenarioTags"></span>
+  </div>
+  <div class="status" id="statusLine" data-testid="status">选择战局后点击“载入到倒数第二手”：前缀行动由裁判引擎复演，棋盘停在最后一手之前。</div>
+</header>
+<main>
+  <section id="mapWrap">
+    <svg id="map" viewBox="0 0 800 600" data-testid="battle-map"></svg>
+    <div class="bar" style="margin-top:8px">
+      <button data-testid="final-only" data-final-only disabled>执行末手（不结算）</button>
+      <button data-testid="final-settle" data-final-settle disabled>执行末手并裁判结算</button>
+      <span id="mapMeta" class="narr"></span>
+    </div>
+  </section>
+  <aside>
+    <section class="card">
+      <h2>战局说明与起点指纹</h2>
+      <div class="narr" id="narrative">（尚未载入）</div>
+      <div id="fingerprint"></div>
+      <details><summary>逐步操作演示（编号流程）</summary>
+        <ol>
+          <li>在左上选择战局，点击“载入到倒数第二手”：服务器只应用 prefix_ops，棋子与试算分数写入指纹。</li>
+          <li>查看地图上的棋子、桥共享子与各区影响力；右侧“试算计分格”按当前裁定规则预演。</li>
+          <li>点击“执行末手”把 final_hand 落到棋盘（玩家与操作均为场景原始定义，不被界面玩家选择覆盖）。</li>
+          <li>点击“执行末手并裁判结算”（或对两赛区选择结算路由），裁判按同一终局快照结算四区。</li>
+          <li>核对终局计分格、总分与名次；展开“独立手算账单”逐区复算；用“并排核对”比较对照版图。</li>
+          <li>重排场景可用 ↑/↓ 调整终局队列后复演，XY/YX 两套账单分别为 红18:蓝11 与 红16:蓝13。</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="card" id="routeCard" hidden>
+      <h2>两区并列领先 · 选择结算</h2>
+      <div class="bar" id="routeBtns"></div>
+      <div class="arith" id="routeNote"></div>
+    </section>
+
+    <section class="card" id="queueCard" hidden>
+      <h2>终局行动队列重排（逐区即时计分）</h2>
+      <div id="queueEditor"></div>
+      <div class="bar">
+        <button data-testid="run-queue" data-run-queue>按当前队列复演</button>
+        <button data-testid="order-XY" data-order="XY">预设顺序 XY（红→蓝）</button>
+        <button data-testid="order-YX" data-order="YX">预设顺序 YX（蓝→红）</button>
+      </div>
+      <div id="eventBillBox" style="margin-top:8px"></div>
+    </section>
+
+    <section class="card">
+      <h2>总分与名次</h2>
+      <div id="totalsBox" data-testid="totals">（暂无结算）</div>
+    </section>
+
+    <section class="card">
+      <h2>终局计分格（可直接查看）</h2>
+      <div id="gridBox" data-testid="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>载入后试算（末手前/未结算）</h2>
+      <div id="previewBox"></div>
+    </section>
+
+    <section class="card">
+      <h2>独立手算账单（与引擎互不导入的 handcalc 复核）</h2>
+      <div id="billBox" data-testid="bill">选择战局并载入后展示。</div>
+    </section>
+
+    <section class="card">
+      <h2>并排核对</h2>
+      <div class="bar" style="margin-bottom:6px">
+        <button data-compare="tie" data-testid="compare-tie">平票裁定对</button>
+        <button data-compare="edge" data-testid="compare-edge">改一条边两版图</button>
+        <button data-compare="two_lead" data-testid="compare-two-lead">两区三结算</button>
+        <button data-compare="double_flip" data-testid="compare-double-flip">一项行动改两区</button>
+        <button data-compare="branch" data-testid="compare-branch">分支报告（反推欠定证据）</button>
+      </div>
+      <div id="compareBox" data-testid="compare"></div>
+    </section>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const PALETTE = ["#d94f3d", "#3d6fd9", "#c9932b", "#4d9f6a"];
+const FALLBACK_FILLS = {A:"#d3e8d7", B:"#cfdff0", C:"#f0dcc0", D:"#e5d5ec"};
+const POLICY_LABEL = {split:"平票平分", incumbent:"即时控制者保留", adjacent:"邻区联动重算"};
+let PACK = null;
+let SCEN = null;          // 当前场景完整定义
+let STATE = null;         // 当前引擎状态
+let QUEUE_ORDER = [];
+let BRANCH = null;
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)};
+  const res = await fetch(path, opt);
+  const data = await res.json();
+  if (!res.ok) { setStatus("请求被拒绝：" + (data.error || res.status), true); throw new Error(data.error); }
+  return data;
+}
+async function getJSON(path) { const r = await fetch(path); return r.json(); }
+function setStatus(msg, bad) { const el = $("statusLine"); el.textContent = msg; el.style.color = bad ? "#b3261e" : ""; }
+function colorOf(p) {
+  const ps = (STATE && STATE.players) || (SCEN && SCEN.players) || ["红","蓝"];
+  return PALETTE[Math.max(0, ps.indexOf(p)) % PALETTE.length];
+}
+
+function drawMap() {
+  if (!STATE || !STATE.map) { $("map").innerHTML = ""; return; }
+  const m = STATE.map.map, regions = STATE.map.regions, names = STATE.map.names, fills = STATE.map.fills || FALLBACK_FILLS;
+  const players = STATE.players;
+  const s = [];
+  s.push(`<path d="${m.island}" fill="#ead9ae" stroke="#c9b787" stroke-width="3"/>`);
+  for (const [key, pt] of Object.entries(m.borderPoints)) {
+    const [a,b] = key.split("-");
+    const ca = m.regions[a].label, cb = m.regions[b].label;
+    s.push(`<path d="M${ca[0]},${ca[1]} Q${pt[0]},${pt[1]} ${cb[0]},${cb[1]}" fill="none" stroke="#b89b5e"
+      stroke-width="14" stroke-linecap="round" opacity="0.65"/>`);
+  }
+  for (const r of regions) {
+    const g = m.regions[r];
+    s.push(`<path d="${g.d}" fill="${fills[r]||FALLBACK_FILLS[r]}" stroke="#8a7a55" stroke-width="2" stroke-dasharray="7 5"/>`);
+    s.push(`<text class="rlabel" x="${g.label[0]}" y="${g.label[1]}">${names[r]}</text>`);
+    const inf = (STATE.influence||{})[r] || {};
+    const txt = players.filter(p=>inf[p]).map(p=>`${p}${inf[p]}`).join("　");
+    s.push(`<text class="infl" x="${g.label[0]}" y="${g.label[1]+22}">${txt}</text>`);
+    (STATE.board.regions[r]||[]).forEach((pc,i)=>{
+      const ang = -Math.PI/2 + i*Math.PI*2/8;
+      const x = (g.label[0]+Math.cos(ang)*44).toFixed(1), y = (g.label[1]+Math.sin(ang)*44).toFixed(1);
+      if (pc.kind === "marker") s.push(`<polygon points="${x},${y-11} ${x-10},${y+8} ${x+10},${y+8}" fill="${colorOf(pc.player)}" stroke="#333"/>`);
+      else s.push(`<circle cx="${x}" cy="${y}" r="10" fill="${colorOf(pc.player)}" stroke="#333" stroke-width="1"/>`);
+    });
+  }
+  for (const [key,pt] of Object.entries(m.borderPoints)) {
+    s.push(`<circle cx="${pt[0]}" cy="${pt[1]}" r="17" fill="#fff7e0" stroke="#8a7a55" stroke-width="2" data-border="${key}"/>`);
+    (STATE.board.borders[key]||[]).forEach((pc,i)=>{
+      s.push(`<circle cx="${pt[0]-8+i*16}" cy="${pt[1]}" r="7" fill="${colorOf(pc.player)}" stroke="#333" stroke-width="1"/>`);
+    });
+  }
+  $("map").innerHTML = s.join("");
+  $("mapMeta").textContent = `${STATE.map.name}（${STATE.map.id}）· 边：${STATE.map.borders.map(b=>b.join("-")).join(" ")}`;
+}
+
+function gridHTML(grid, names) {
+  if (!grid || !grid.length) return `<span class="narr">（冻结版图尚未结算：执行“末手并结算”后这里出现全部四区计分格；载入后可先看试算表。）</span>`;
+  let h = `<table><tr><th>区域</th><th>名次</th><th>玩家</th><th>分值</th><th>并列</th><th>裁定</th></tr>`;
+  for (const c of grid) {
+    if (c.status === "empty") { h += `<tr><td>${names[c.region]||c.region}</td><td colspan="5">空区 · 无人获奖</td></tr>`; continue; }
+    h += `<tr class="${c.tie_break?"tb":""}"><td>${names[c.region]||c.region}</td><td>第${c.place}名</td>
+      <td><span class="chip" style="background:${colorOf(c.player)}"></span>${c.player}</td>
+      <td><b>${c.points}</b></td><td>${c.tied?"是":""}</td><td>${c.tie_break?POLICY_LABEL[c.tie_break]||c.tie_break:"—"}</td></tr>`;
+  }
+  return h + `</table>`;
+}
+
+function renderTotals() {
+  if (!STATE) { $("totalsBox").textContent = "（暂无结算）"; return; }
+  let h = `<table><tr><th>玩家</th><th>总分</th></tr>`;
+  for (const p of STATE.players) h += `<tr><td><span class="chip" style="background:${colorOf(p)}"></span>${p}</td><td><b>${STATE.totals[p]||0}</b></td></tr>`;
+  h += `</table><div class="cmp-totals" style="margin-top:4px">名次：<b>${STATE.ranking.join(" &gt; ")}</b>　裁定：${POLICY_LABEL[STATE.tie_policy]||STATE.tie_policy}</div>`;
+  $("totalsBox").innerHTML = h;
+  $("gridBox").innerHTML = gridHTML(STATE.grid, STATE.map.names);
+  if (STATE.preview && !STATE.ended) {
+    const rows = [];
+    for (const r of STATE.preview) for (const a of r.awards)
+      rows.push({region:r.region,status:"scored",player:a.player,points:a.points,place:a.place,tied:a.tied,tie_break:a.tie_break});
+    $("previewBox").innerHTML = `<table><tr><th>区域</th><th>名次</th><th>玩家</th><th>分值</th><th>裁定</th></tr>` +
+      rows.map(c=>`<tr class="${c.tie_break?"tb":""}"><td>${STATE.map.names[c.region]}</td><td>第${c.place}</td><td>${c.player}</td><td>${c.points}</td><td>${c.tie_break?POLICY_LABEL[c.tie_break]:""}</td></tr>`).join("") + `</table>`;
+  } else {
+    $("previewBox").innerHTML = `<span class="narr">${STATE.ended ? "本局已结算，试算已被终局计分格取代。" : "（无试算）"}</span>`;
+  }
+}
+
+function renderBill(doc) {
+  const box = $("billBox");
+  if (!doc || !doc.hand_bill) { box.textContent = "（该场景无独立账单）"; return; }
+  getJSON("/api/bill?scenario=" + encodeURIComponent(doc.id)).then(bill => {
+    let h = `<div class="arith">账单文件：${doc.hand_bill}　分值表 [${(bill.table||[]).join(",")}]　规则：${bill.rule||doc.tie_policy||"split"}</div>`;
+    if (bill.arithmetic) h += `<div class="arith"><b>手算汇总：</b>${bill.arithmetic}　→ 总分 ${JSON.stringify(bill.totals)}，名次 ${(bill.ranking||[]).join(" &gt; ")}</div>`;
+    const blocks = bill.settlement_sequence || bill.final_regions || [];
+    for (const blk of blocks) {
+      const awards = blk.awards || [];
+      h += `<div class="bill-formula"><b>${doc.names ? doc.names[blk.region]||blk.region : blk.region}</b>${blk.region?"（"+blk.region+"）":""}：${blk.formula||""}` +
+        ` → ${awards.map(a=>`${a.player} ${a.points}分${a.place?`(第${a.place}名)`:""}`).join("，")}</div>`;
+    }
+    box.innerHTML = h;
+  }).catch(()=>{ box.textContent = "账单加载失败"; });
+}
+
+function renderScenarioCard(doc) {
+  SCEN = doc;
+  $("narrative").textContent = doc.narrative || "";
+  const fp = doc.start_fingerprint || {};
+  let tags = `<span class="tag">${doc.id}</span><span class="tag">地图 ${doc.map_id}</span><span class="tag">模式 ${doc.mode}</span>`;
+  if (doc.tie_policy) tags += `<span class="tag">裁定 ${POLICY_LABEL[doc.tie_policy]||doc.tie_policy}</span>`;
+  if (doc.open_at) tags += `<span class="tag">开局 ${doc.open_at}</span>`;
+  $("scenarioTags").innerHTML = tags;
+  $("fingerprint").innerHTML = `<div class="arith">起点指纹：前缀 ${fp.prefix_turns ?? doc.prefix_ops.length} 手；` +
+    (fp.piece_counts ? `棋子数 ${JSON.stringify(fp.piece_counts)}；` : "") +
+    (fp.preview_totals_split ? `split 试算总分 ${JSON.stringify(fp.preview_totals_split)}；` : "") +
+    (fp.note ? fp.note : "") + `</div>`;
+
+  const hasFinal = !!doc.final_hand;
+  document.querySelector("[data-final-only]").disabled = !hasFinal;
+  document.querySelector("[data-final-settle]").disabled = !hasFinal;
+  $("routeCard").hidden = !(doc.routes && doc.routes.length);
+  if (doc.routes && doc.routes.length) {
+    $("routeBtns").innerHTML = doc.routes.map(r =>
+      `<button data-route="${r.route_id}" data-testid="route-${r.route_id}">${r.label}</button>`).join("");
+    $("routeNote").textContent = "三条路由都从同一倒数第二手前缀重建并执行同一末手；split 与 incumbent 是验收要求的两种结算（总分可能相同，但计分格归属不同）。";
+    $("routeBtns").querySelectorAll("button").forEach(b => b.onclick = () => runRoute(b.dataset.route));
+  }
+  $("queueCard").hidden = doc.id !== "action_order_reorder";
+  if (doc.id === "action_order_reorder") renderQueueEditor();
+  $("eventBillBox").innerHTML = "";
+  renderBill(doc);
+}
+
+function renderQueueEditor() {
+  const q = SCEN.reorder_queue || [];
+  if (!QUEUE_ORDER.length) QUEUE_ORDER = q.map(x => x.id);
+  const byId = Object.fromEntries(q.map(x => [x.id, x]));
+  $("queueEditor").innerHTML = QUEUE_ORDER.map((id, i) => {
+    const item = byId[id];
+    return `<div class="queue-item" data-qid="${id}">
+      <span class="tag">第 ${i+1} 手</span><span class="qlabel">${item.label}</span>
+      <button data-move-up="${id}" ${i===0?"disabled":""}>↑</button>
+      <button data-move-down="${id}" ${i===QUEUE_ORDER.length-1?"disabled":""}>↓</button>
+    </div>`;
+  }).join("");
+  $("queueEditor").querySelectorAll("[data-move-up]").forEach(b => b.onclick = () => moveQueue(b.dataset.moveUp, -1));
+  $("queueEditor").querySelectorAll("[data-move-down]").forEach(b => b.onclick = () => moveQueue(b.dataset.moveDown, 1));
+}
+function moveQueue(id, delta) {
+  const i = QUEUE_ORDER.indexOf(id), j = i + delta;
+  if (j < 0 || j >= QUEUE_ORDER.length) return;
+  [QUEUE_ORDER[i], QUEUE_ORDER[j]] = [QUEUE_ORDER[j], QUEUE_ORDER[i]];
+  renderQueueEditor();
+}
+
+function renderEventBill(data) {
+  const evs = data.event_bill || [];
+  let h = `<table><tr><th>回合</th><th>区域</th><th>行动后影响力</th><th>逐区入账（独立复算口径）</th></tr>`;
+  for (const ev of evs) {
+    h += `<tr><td>${ev.turn}</td><td>${STATE.map.names[ev.region]||ev.region}</td><td>${JSON.stringify(ev.influence)}</td>
+      <td>${ev.awards.map(a=>`${a.player} ${a.points}`).join("，")}</td></tr>`;
+  }
+  h += `</table><div class="arith">队列顺序：${(data.queue_order||[]).join(" → ")}；终局总分 ${JSON.stringify(data.state.totals)}，名次 ${data.state.ranking.join(" &gt; ")}</div>`;
+  if (data.order_meta && data.order_meta.expect) {
+    const exp = data.order_meta.expect;
+    const ok = JSON.stringify(data.state.totals) === JSON.stringify(exp.totals) &&
+      JSON.stringify(data.state.ranking) === JSON.stringify(exp.ranking);
+    h += `<div class="arith">场景账单预期 ${JSON.stringify(exp.totals)} / ${exp.ranking.join("&gt;")}：<span class="${ok?"ok":"bad"}">${ok?"核对一致 ✓":"不一致 ✗"}</span></div>`;
+  }
+  $("eventBillBox").innerHTML = h;
+}
+
+async function loadBattle(id) {
+  setStatus("正在载入战局 " + id + "：复演前缀到倒数第二手…");
+  const s = await api("/api/load_battle", {scenario_id: id});
+  STATE = s;
+  SCEN = PACK.scenarios.find(x => x.id === id) || SCEN;
+  QUEUE_ORDER = (SCEN.reorder_queue || []).map(x => x.id);
+  renderScenarioCard(SCEN);
+  drawMap(); renderTotals();
+  $("compareBox").innerHTML = "";
+  const fp = SCEN.start_fingerprint || {};
+  setStatus(`已停在倒数第二手：前缀 ${SCEN.prefix_ops.length} 步` +
+    (fp.piece_counts ? `，棋子 ${JSON.stringify(fp.piece_counts)}` : "") +
+    `。现在可执行末手或选择结算路由。`);
+}
+
+async function playFinal(settle) {
+  const s = await api("/api/battle/play_final", {settle});
+  STATE = s;
+  drawMap(); renderTotals();
+  setStatus(settle ? "末手已执行，裁判已按同一终局快照结算四区——核对计分格与手算账单。"
+                    : "末手已落子（冻结模式尚未结算）；可再点“执行末手并裁判结算”。");
+}
+
+async function runRoute(routeId) {
+  const s = await api("/api/battle/route", {route_id: routeId});
+  STATE = s;
+  drawMap(); renderTotals();
+  setStatus(`路由 ${routeId} 结算完成：总分 ${JSON.stringify(s.totals)}，名次 ${s.ranking.join(" > ")}；注意 A/B 格的裁定归属。`);
+}
+
+async function runOrder(order) {
+  const data = await api("/api/battle/reorder", {scenario_id:"action_order_reorder", order});
+  STATE = data.state;
+  drawMap(); renderTotals(); renderEventBill(data);
+  setStatus(`顺序 ${order} 复演完成：${JSON.stringify(STATE.totals)}（独立手算账单见下表/账单卡）。`);
+}
+async function runCustomQueue() {
+  const data = await api("/api/battle/reorder", {scenario_id:"action_order_reorder", queue_order: QUEUE_ORDER});
+  STATE = data.state;
+  drawMap(); renderTotals(); renderEventBill(data);
+  setStatus(`自定义队列 [${QUEUE_ORDER.join(",")}] 复演完成：${JSON.stringify(STATE.totals)}。`);
+}
+
+function compareGrid(sides, names) {
+  return `<div class="cmp-sides">` + sides.map(s => {
+    const tag = s.label || s.title || s.scenario_id || s.route_id;
+    const pol = s.tie_policy ? `<span class="tag">${POLICY_LABEL[s.tie_policy]||s.tie_policy}</span>` : `<span class="tag">${s.map_id||""}</span>`;
+    return `<div class="cmp-side"><h3>${tag}${pol}</h3>
+      <div class="cmp-totals">总分 ${Object.entries(s.totals).map(([p,v])=>`${p} <b>${v}</b>`).join(" · ")}<br>名次 ${s.ranking.join(" &gt; ")}</div>
+      ${gridHTML(s.grid, names || {})}
+      ${s.arithmetic ? `<div class="arith">手算：${s.arithmetic.arithmetic}</div>` : ""}
+    </div>`;
+  }).join("") + `</div>`;
+}
+
+async function runCompare(kind, btn) {
+  document.querySelectorAll("[data-compare]").forEach(b => b.style.fontWeight = b === btn ? "bold" : "");
+  if (kind === "branch") {
+    if (!BRANCH) BRANCH = await getJSON("/api/branch_report");
+    const rep = BRANCH.scenario_reports || {};
+    let h = `<div class="narr">分支生成法固定前缀枚举全部合法末步（每战局 34–43 个分支）。下列“同分异路”证明：只按终局得分反推残局是欠定的。</div>`;
+    h += `<table><tr><th>战局</th><th>分支总数</th><th>预期末手结果</th><th>与目标总分相同的其他末步</th></tr>`;
+    for (const [sid, r] of Object.entries(rep)) {
+      const others = (r.same_target_score_other_branches || []).map(b => `${b.branch_id} ${b.op_label}`).join("；") || "无";
+      h += `<tr><td>${sid}</td><td>${r.candidate_branches}</td><td>${JSON.stringify(r.intended_branch_result?.totals)}</td><td style="text-align:left">${others}</td></tr>`;
+    }
+    h += `</table><div class="arith">平票对三裁定证据：${BRANCH.tie_ruling_evidence.map(e=>`${e.scenario_id}=${JSON.stringify(e.intended_result.totals)}`).join("；")}</div>`;
+    $("compareBox").innerHTML = h;
+    return;
+  }
+  const d = await api("/api/compare", {pair: kind});
+  if (d.pair === "double_flip") {
+    const holders = rows => Object.fromEntries(rows.map(r => {
+      const f = r.awards.filter(a=>a.place===1);
+      return [r.region, f.length===1&&!f[0].tied ? f[0].player : "平票/空"];
+    }));
+    const hb = holders(d.before_preview);
+    const names = STATE ? STATE.map.names : {A:"北岬",B:"东湾",C:"南礁",D:"西林"};
+    $("compareBox").innerHTML = `<div class="cmp-sides">
+      <div class="cmp-side"><h3>行动前（倒数第二手试算）</h3><div class="cmp-totals">${Object.entries(names).map(([r,n])=>`${n}=${hb[r]}`).join("，")}</div></div>
+      <div class="cmp-side"><h3>红在 A-B 桥放共享后</h3><div class="cmp-totals">${Object.entries(d.after.totals).map(([p,v])=>`${p}<b>${v}</b>`).join(" · ")} 名次 ${d.after.ranking.join(" &gt; ")}</div>${gridHTML(d.after.grid, names)}</div></div>
+      <div class="rev">一项行动改变两个区的多数：A 平票→红独占；B 蓝独占→平票。</div>`;
+    return;
+  }
+  let html = compareGrid(d.sides, STATE ? STATE.map.names : {A:"北岬",B:"东湾",C:"南礁",D:"西林"});
+  if (d.ranking_reversal) {
+    const rr = d.ranking_reversal;
+    html += `<div class="rev">两张只差一条边的收官版图 · 名次逆转：起点 ${rr.start.join(" &gt; ")} → 环边 AB 版 ${rr.v1_final.join(" &gt; ")}（逆转）→ 改边 AC 版 ${rr.v2_final.join(" &gt; ")}（不逆转）</div>`;
+    const od = d.one_edge_diff || {};
+    const oldEdge = Array.isArray(od.old) ? od.old.join("-") : (od.old && od.old.edge) || "A-B";
+    let newEdge = "A-C", pointTxt = "";
+    if (Array.isArray(od.new)) {
+      newEdge = od.new.join("-");
+    } else if (od.new) {
+      newEdge = `${od.new.a}-${od.new.b}`;
+      if (Array.isArray(od.new.point)) pointTxt = `，桥点 [${od.new.point.join(",")}]`;
+    }
+    html += `<div class="arith">唯一输入改动：${oldEdge} → ${newEdge}${pointTxt}；源件补丁另含新桥点坐标，两版均四区连通。</div>`;
+  }
+  if (d.identical_start) html += `<div class="arith">同起点：${d.identical_start}</div>`;
+  $("compareBox").innerHTML = html;
+}
+
+async function init() {
+  PACK = await getJSON("/api/battle_pack");
+  const sel = $("scenarioSelect");
+  sel.innerHTML = PACK.scenarios.map(s => `<option value="${s.id}">${s.title || s.id}</option>`).join("");
+  sel.onchange = () => {
+    const doc = PACK.scenarios.find(x => x.id === sel.value);
+    renderScenarioCard(doc);
+    STATE = null; drawMap(); renderTotals();
+    setStatus(`已选择 ${doc.id}，点击“载入到倒数第二手”开始。`);
+  };
+  document.querySelector("[data-load-battle]").onclick = () => loadBattle(sel.value).catch(()=>{});
+  document.querySelector("[data-final-only]").onclick = () => playFinal(false).catch(()=>{});
+  document.querySelector("[data-final-settle]").onclick = () => playFinal(true).catch(()=>{});
+  document.querySelector("[data-run-queue]").onclick = () => runCustomQueue().catch(()=>{});
+  document.querySelector('[data-order="XY"]').onclick = () => runOrder("XY").catch(()=>{});
+  document.querySelector('[data-order="YX"]').onclick = () => runOrder("YX").catch(()=>{});
+  document.querySelectorAll("[data-compare]").forEach(b => b.onclick = () => runCompare(b.dataset.compare, b).catch((err) => {
+    console.error("compare failed:", b.dataset.compare, err);
+    $("compareBox").innerHTML = `<div class="rev">核对请求失败：${String(err && err.message || err)}</div>`;
+    setStatus("并排核对失败：" + (err && err.message || err), true);
+  }));
+}
+init();
+</script>
+</body>
+</html>

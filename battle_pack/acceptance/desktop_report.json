@@ -1,0 +1,152 @@
+{
+  "base": "http://127.0.0.1:8011",
+  "started_at": "2026-12-06T03:06:27.555Z",
+  "steps": [
+    {
+      "name": "打开主入口并渲染四区手绘岛图",
+      "ok": true,
+      "detail": "SVG paths=9",
+      "screenshot": "battle_pack/acceptance/screenshots/01_main_loaded.png"
+    },
+    {
+      "name": "只改一处输入：主入口切换 v2 改边地图（AB→AC）",
+      "ok": true,
+      "detail": "data-border=A-C 存在，A-B 已消失，徽章=island_v2_reroute",
+      "screenshot": "battle_pack/acceptance/screenshots/02_main_map_v2_one_edge.png"
+    },
+    {
+      "name": "主入口载入改边对 v1 残局并执行末手+结算（红13:蓝10 逆转）",
+      "ok": true,
+      "detail": "totals=玩家总分红13蓝10名次：红>蓝",
+      "screenshot": "battle_pack/acceptance/screenshots/03_main_edge_v1_final.png"
+    },
+    {
+      "name": "主入口并排核对改边两版图与逆转链",
+      "ok": true,
+      "detail": "两版计分格并排，逆转链可见",
+      "screenshot": "battle_pack/acceptance/screenshots/04_main_compare_edge.png"
+    },
+    {
+      "name": "主入口并排核对平票裁定对（10:13 与 8:15）",
+      "ok": true,
+      "detail": "甲 10:13 / 乙 8:15 并排",
+      "screenshot": "battle_pack/acceptance/screenshots/05_main_compare_tie.png"
+    },
+    {
+      "name": "打开 /battle 战局工作台",
+      "ok": true,
+      "detail": "scenarios=7",
+      "screenshot": "battle_pack/acceptance/screenshots/06_battle_home.png"
+    },
+    {
+      "name": "战局甲：载入平票残局停在倒数第二手（棋子 红2蓝5）",
+      "ok": true,
+      "detail": "指纹 棋子红2蓝5、试算红5:蓝15",
+      "screenshot": "battle_pack/acceptance/screenshots/07_battle_tie_penultimate.png"
+    },
+    {
+      "name": "战局甲：执行末手+incumbent 结算 → 红10:蓝13，A 红保留 5 分",
+      "ok": true,
+      "detail": "甲终局 红10:蓝13，A=红5(incumbent)/蓝3",
+      "screenshot": "battle_pack/acceptance/screenshots/08_battle_tie_incumbent_final.png"
+    },
+    {
+      "name": "战局乙：同起点 adjacent 结算 → 红8:蓝15，B 先于 A",
+      "ok": true,
+      "detail": "乙终局 红8:蓝15，东湾行先于北岬",
+      "screenshot": "battle_pack/acceptance/screenshots/09_battle_tie_adjacent_final.png"
+    },
+    {
+      "name": "工作台并排核对平票裁定对",
+      "ok": true,
+      "detail": "两裁定网格并排",
+      "screenshot": "battle_pack/acceptance/screenshots/10_battle_compare_tie.png"
+    },
+    {
+      "name": "两区并列领先：split 路由 → 13:13，A/B 各 4:4 平分",
+      "ok": true,
+      "detail": "split 13:13，四区计分格含 4/4 平票",
+      "screenshot": "battle_pack/acceptance/screenshots/11_battle_two_lead_split.png"
+    },
+    {
+      "name": "两区并列领先：incumbent 路由 → A 红5/B 蓝5 保留地块",
+      "ok": true,
+      "detail": "incumbent 网格：A 红5蓝3、B 蓝5红3，总分 13:13",
+      "screenshot": "battle_pack/acceptance/screenshots/12_battle_two_lead_incumbent.png"
+    },
+    {
+      "name": "两区并列领先：adjacent 路由结算顺序 D→A→C→B",
+      "ok": true,
+      "detail": "网格行顺序 西林(D)→北岬(A)→南礁(C)→东湾(B)",
+      "screenshot": "battle_pack/acceptance/screenshots/13_battle_two_lead_adjacent.png"
+    },
+    {
+      "name": "工作台并排核对改边两版图（逆转链）",
+      "ok": true,
+      "detail": "v1 红13:蓝10 逆转 / v2 红8:蓝10 不逆转",
+      "screenshot": "battle_pack/acceptance/screenshots/14_battle_compare_edge.png"
+    },
+    {
+      "name": "双区翻转残局实跑 + 并排核对（一项行动改两区多数）",
+      "ok": true,
+      "detail": "终局 红13:蓝11；A 平→红、B 蓝→平",
+      "screenshot": "battle_pack/acceptance/screenshots/15_battle_double_flip.png"
+    },
+    {
+      "name": "重排队列 XY 复演 → 红18:蓝11 且事件账单核对一致",
+      "ok": true,
+      "detail": "XY 红18:蓝11，4 个即时结算事件与账单一致",
+      "screenshot": "battle_pack/acceptance/screenshots/16_battle_reorder_XY.png"
+    },
+    {
+      "name": "重排队列 YX 复演 → 红16:蓝13",
+      "ok": true,
+      "detail": "YX 红16:蓝13",
+      "screenshot": "battle_pack/acceptance/screenshots/17_battle_reorder_YX.png"
+    },
+    {
+      "name": "用 ↑/↓ 把队列调成 Y→X 并自定义复演",
+      "ok": true,
+      "detail": "队列编辑器交换后 [Y,X] 复演 = 16:13",
+      "screenshot": "battle_pack/acceptance/screenshots/18_battle_reorder_custom_queue.png"
+    },
+    {
+      "name": "分支报告面板：同分异路作为反推欠定证据",
+      "ok": true,
+      "detail": "6 个残局的分支枚举与同分异路表已渲染",
+      "screenshot": "battle_pack/acceptance/screenshots/19_battle_branch_evidence.png"
+    },
+    {
+      "name": "浏览器控制台无未捕获错误",
+      "ok": true,
+      "detail": "console_errors=0 page_errors=0",
+      "screenshot": "battle_pack/acceptance/screenshots/20_final.png"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "screenshots": [
+    "battle_pack/acceptance/screenshots/01_main_loaded.png",
+    "battle_pack/acceptance/screenshots/02_main_map_v2_one_edge.png",
+    "battle_pack/acceptance/screenshots/03_main_edge_v1_final.png",
+    "battle_pack/acceptance/screenshots/04_main_compare_edge.png",
+    "battle_pack/acceptance/screenshots/05_main_compare_tie.png",
+    "battle_pack/acceptance/screenshots/06_battle_home.png",
+    "battle_pack/acceptance/screenshots/07_battle_tie_penultimate.png",
+    "battle_pack/acceptance/screenshots/08_battle_tie_incumbent_final.png",
+    "battle_pack/acceptance/screenshots/09_battle_tie_adjacent_final.png",
+    "battle_pack/acceptance/screenshots/10_battle_compare_tie.png",
+    "battle_pack/acceptance/screenshots/11_battle_two_lead_split.png",
+    "battle_pack/acceptance/screenshots/12_battle_two_lead_incumbent.png",
+    "battle_pack/acceptance/screenshots/13_battle_two_lead_adjacent.png",
+    "battle_pack/acceptance/screenshots/14_battle_compare_edge.png",
+    "battle_pack/acceptance/screenshots/15_battle_double_flip.png",
+    "battle_pack/acceptance/screenshots/16_battle_reorder_XY.png",
+    "battle_pack/acceptance/screenshots/17_battle_reorder_YX.png",
+    "battle_pack/acceptance/screenshots/18_battle_reorder_custom_queue.png",
+    "battle_pack/acceptance/screenshots/19_battle_branch_evidence.png",
+    "battle_pack/acceptance/screenshots/20_final.png"
+  ],
+  "finished_at": "2026-12-06T03:06:31.485Z",
+  "ok": true
+}
