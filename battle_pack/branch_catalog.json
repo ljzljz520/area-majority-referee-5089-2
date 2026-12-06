@@ -1,0 +1,2407 @@
+{
+  "method": "从倒数第二手 checkpoint 枚举全部合法末步（分支生成法），不按终局分数反推",
+  "edge_pair_v1": {
+    "map_id": "island-four-v1-ring",
+    "map_name": "四区连通手绘岛图·环图源稿 v1",
+    "branches": [
+      {
+        "label": "红 在北岬(A)放棋子",
+        "op": {
+          "player": "红",
+          "type": "place_piece",
+          "region": "A"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在北岬(A)放标记",
+        "op": {
+          "player": "红",
+          "type": "place_marker",
+          "region": "A"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在北岬(A)放棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_piece",
+          "region": "A"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在北岬(A)放标记",
+        "op": {
+          "player": "蓝",
+          "type": "place_marker",
+          "region": "A"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在东湾(B)放棋子",
+        "op": {
+          "player": "红",
+          "type": "place_piece",
+          "region": "B"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在东湾(B)放标记",
+        "op": {
+          "player": "红",
+          "type": "place_marker",
+          "region": "B"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在东湾(B)放棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_piece",
+          "region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在东湾(B)放标记",
+        "op": {
+          "player": "蓝",
+          "type": "place_marker",
+          "region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在南礁(C)放棋子",
+        "op": {
+          "player": "红",
+          "type": "place_piece",
+          "region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在南礁(C)放标记",
+        "op": {
+          "player": "红",
+          "type": "place_marker",
+          "region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在南礁(C)放棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_piece",
+          "region": "C"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在南礁(C)放标记",
+        "op": {
+          "player": "蓝",
+          "type": "place_marker",
+          "region": "C"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在西林(D)放棋子",
+        "op": {
+          "player": "红",
+          "type": "place_piece",
+          "region": "D"
+        },
+        "totals": {
+          "红": 17,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在西林(D)放标记",
+        "op": {
+          "player": "红",
+          "type": "place_marker",
+          "region": "D"
+        },
+        "totals": {
+          "红": 17,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在西林(D)放棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_piece",
+          "region": "D"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 17
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在西林(D)放标记",
+        "op": {
+          "player": "蓝",
+          "type": "place_marker",
+          "region": "D"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 17
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在邻接边 A-B 放共享棋子",
+        "op": {
+          "player": "红",
+          "type": "place_shared",
+          "border": [
+            "A",
+            "B"
+          ]
+        },
+        "totals": {
+          "红": 14,
+          "蓝": 10
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在邻接边 A-B 放共享棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_shared",
+          "border": [
+            "A",
+            "B"
+          ]
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在邻接边 B-C 放共享棋子",
+        "op": {
+          "player": "红",
+          "type": "place_shared",
+          "border": [
+            "B",
+            "C"
+          ]
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在邻接边 B-C 放共享棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_shared",
+          "border": [
+            "B",
+            "C"
+          ]
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "B",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在邻接边 C-D 放共享棋子",
+        "op": {
+          "player": "红",
+          "type": "place_shared",
+          "border": [
+            "C",
+            "D"
+          ]
+        },
+        "totals": {
+          "红": 17,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在邻接边 C-D 放共享棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_shared",
+          "border": [
+            "C",
+            "D"
+          ]
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 18
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "C",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在邻接边 A-D 放共享棋子",
+        "op": {
+          "player": "红",
+          "type": "place_shared",
+          "border": [
+            "D",
+            "A"
+          ]
+        },
+        "totals": {
+          "红": 18,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在邻接边 A-D 放共享棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_shared",
+          "border": [
+            "D",
+            "A"
+          ]
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 18
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→B",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→C",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→D",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 16,
+          "蓝": 13
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→B",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→C",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→D",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 16
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→B",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→C",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→D",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 16,
+          "蓝": 13
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→B",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→C",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→D",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 16
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 B→A",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 10,
+          "蓝": 11
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "B",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 B→C",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 9,
+          "蓝": 12
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "B",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 B→D",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 14,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→A",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→C",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→D",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 16
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "B",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→A",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→C",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→D",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 16
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "B",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→A",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→B",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→D",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 16,
+          "蓝": 13
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→A",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→B",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→D",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 16,
+          "蓝": 13
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 C→A",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 10
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 C→B",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 9
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 C→D",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 14
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "C",
+          "D"
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "edge_pair_v2": {
+    "map_id": "island-four-v2-acbridge",
+    "map_name": "四区连通手绘岛图·中线新桥 v2",
+    "branches": [
+      {
+        "label": "红 在北岬(A)放棋子",
+        "op": {
+          "player": "红",
+          "type": "place_piece",
+          "region": "A"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在北岬(A)放标记",
+        "op": {
+          "player": "红",
+          "type": "place_marker",
+          "region": "A"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在北岬(A)放棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_piece",
+          "region": "A"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在北岬(A)放标记",
+        "op": {
+          "player": "蓝",
+          "type": "place_marker",
+          "region": "A"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在东湾(B)放棋子",
+        "op": {
+          "player": "红",
+          "type": "place_piece",
+          "region": "B"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在东湾(B)放标记",
+        "op": {
+          "player": "红",
+          "type": "place_marker",
+          "region": "B"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在东湾(B)放棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_piece",
+          "region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在东湾(B)放标记",
+        "op": {
+          "player": "蓝",
+          "type": "place_marker",
+          "region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在南礁(C)放棋子",
+        "op": {
+          "player": "红",
+          "type": "place_piece",
+          "region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在南礁(C)放标记",
+        "op": {
+          "player": "红",
+          "type": "place_marker",
+          "region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在南礁(C)放棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_piece",
+          "region": "C"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在南礁(C)放标记",
+        "op": {
+          "player": "蓝",
+          "type": "place_marker",
+          "region": "C"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在西林(D)放棋子",
+        "op": {
+          "player": "红",
+          "type": "place_piece",
+          "region": "D"
+        },
+        "totals": {
+          "红": 17,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在西林(D)放标记",
+        "op": {
+          "player": "红",
+          "type": "place_marker",
+          "region": "D"
+        },
+        "totals": {
+          "红": 17,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在西林(D)放棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_piece",
+          "region": "D"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 17
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在西林(D)放标记",
+        "op": {
+          "player": "蓝",
+          "type": "place_marker",
+          "region": "D"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 17
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在邻接边 A-B 放共享棋子",
+        "op": {
+          "player": "红",
+          "type": "place_shared",
+          "border": [
+            "A",
+            "B"
+          ]
+        },
+        "totals": {
+          "红": 14,
+          "蓝": 10
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在邻接边 A-B 放共享棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_shared",
+          "border": [
+            "A",
+            "B"
+          ]
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在邻接边 B-C 放共享棋子",
+        "op": {
+          "player": "红",
+          "type": "place_shared",
+          "border": [
+            "B",
+            "C"
+          ]
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在邻接边 B-C 放共享棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_shared",
+          "border": [
+            "B",
+            "C"
+          ]
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "B",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在邻接边 C-D 放共享棋子",
+        "op": {
+          "player": "红",
+          "type": "place_shared",
+          "border": [
+            "C",
+            "D"
+          ]
+        },
+        "totals": {
+          "红": 17,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在邻接边 C-D 放共享棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_shared",
+          "border": [
+            "C",
+            "D"
+          ]
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 18
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "C",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在邻接边 A-D 放共享棋子",
+        "op": {
+          "player": "红",
+          "type": "place_shared",
+          "border": [
+            "D",
+            "A"
+          ]
+        },
+        "totals": {
+          "红": 18,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在邻接边 A-D 放共享棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_shared",
+          "border": [
+            "D",
+            "A"
+          ]
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 18
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 在邻接边 A-C 放共享棋子",
+        "op": {
+          "player": "红",
+          "type": "place_shared",
+          "border": [
+            "A",
+            "C"
+          ]
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 在邻接边 A-C 放共享棋子",
+        "op": {
+          "player": "蓝",
+          "type": "place_shared",
+          "border": [
+            "A",
+            "C"
+          ]
+        },
+        "totals": {
+          "红": 10,
+          "蓝": 14
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→B",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→C",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→D",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 16,
+          "蓝": 13
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→B",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→C",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→D",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 16
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→B",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→C",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 13
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 A→D",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 16,
+          "蓝": 13
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→B",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 11
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→C",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "A",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 A→D",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "A",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 16
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "A",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 B→A",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 10,
+          "蓝": 11
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "B",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 B→C",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 9,
+          "蓝": 12
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "B",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 B→D",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 14,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→A",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→C",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→D",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 16
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "B",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→A",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→C",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "C"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "B",
+          "C"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 B→D",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "B",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 13,
+          "蓝": 16
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "B",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→A",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→B",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→D",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 16,
+          "蓝": 13
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→A",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→B",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 12
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "红 移动棋子 C→D",
+        "op": {
+          "player": "红",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 16,
+          "蓝": 13
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "D"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 C→A",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "A"
+        },
+        "totals": {
+          "红": 11,
+          "蓝": 10
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "A"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 C→B",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "B"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 9
+        },
+        "ranking": [
+          "红",
+          "蓝"
+        ],
+        "affected": [
+          "C",
+          "B"
+        ],
+        "ok": true
+      },
+      {
+        "label": "蓝 移动棋子 C→D",
+        "op": {
+          "player": "蓝",
+          "type": "move_piece",
+          "from_region": "C",
+          "to_region": "D"
+        },
+        "totals": {
+          "红": 12,
+          "蓝": 14
+        },
+        "ranking": [
+          "蓝",
+          "红"
+        ],
+        "affected": [
+          "C",
+          "D"
+        ],
+        "ok": true
+      }
+    ]
+  }
+}

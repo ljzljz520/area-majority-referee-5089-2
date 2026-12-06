@@ -1,0 +1,152 @@
+{
+  "schema": "area-majority-hand-bills/1",
+  "created": "2026-12-06",
+  "scoring_table": [5, 3, 1],
+  "rules": {
+    "majority": "影响力高者按名次取分值：独占第1名得 5；两人有影响力且多数方第1、少数方第2 分别得 5、3。",
+    "tie_split": "顶层 k 人并列时，平分其所占 k 个名次的分值之和并向下取整：二人平第1 = (5+3)//2 = 4。",
+    "tie_controller": "即时控制者（行动日志中最近一次影响该区的玩家）保留第1名完整 5 分；其余并列者平分余下名次段：二人时另一人取第2名 3 分。",
+    "shared_piece": "边界共享棋子在相邻两个区域各计 1 点影响力；一项边行动同时重算两端区域（同一快照）。",
+    "independent_check": "每个区域的奖项可独立用 resolve 复算，玩家总分 = 四区奖项之和。"
+  },
+  "shared_checkpoint_C0": {
+    "resource": "scenarios/tie_shared_penultimate.json 与 scenarios/edge_pair_one_border.json 共用",
+    "turn": 10,
+    "influence": {"A": {"红": 2, "蓝": 2}, "B": {"红": 1, "蓝": 2}, "C": {"红": 2, "蓝": 1}, "D": {}},
+    "piece_counts": {"红": 5, "蓝": 5},
+    "provisional_bill_split": {
+      "A": "2:2 平票 → 红(5+3)//2=4，蓝 4",
+      "B": "蓝2:红1 → 蓝第1=5，红第2=3",
+      "C": "红2:蓝1 → 红第1=5，蓝第2=3",
+      "D": "空区 → 0",
+      "totals_arithmetic": {"红": "4(A) + 3(B) + 5(C) + 0(D) = 12", "蓝": "4(A) + 5(B) + 3(C) + 0(D) = 12"},
+      "totals": {"红": 12, "蓝": 12}
+    },
+    "claim": "两局（局一/局二）与两张版图的对照序列都从同一 C0 开局，当前分数与棋子数完全相同。"
+  },
+  "bills": [
+    {
+      "resource": "tie-shared-penultimate",
+      "branch": "controller_keep",
+      "game": "局一 · 平票按即时控制者保留地块",
+      "tie_rule": "controller",
+      "per_region": {
+        "A": "第10手蓝追平 A(2:2)，蓝为即时控制者 → 蓝 5（保留头名），红 3",
+        "B": "蓝2:红1 → 蓝 5，红 3",
+        "C": "红2:蓝1 → 红 5，蓝 3",
+        "D": "空 → 0"
+      },
+      "totals_arithmetic": {"红": "3(A) + 3(B) + 5(C) + 0(D) = 11", "蓝": "5(A) + 5(B) + 3(C) + 0(D) = 13"},
+      "totals": {"红": 11, "蓝": 13},
+      "ranking": ["蓝", "红"]
+    },
+    {
+      "resource": "tie-shared-penultimate",
+      "branch": "split_reference",
+      "game": "对照 · 同版图平票平分",
+      "tie_rule": "split",
+      "per_region": {
+        "A": "2:2 平分 → 红 4，蓝 4",
+        "B": "蓝 5，红 3",
+        "C": "红 5，蓝 3",
+        "D": "空 → 0"
+      },
+      "totals_arithmetic": {"红": "4(A) + 3(B) + 5(C) + 0(D) = 12", "蓝": "4(A) + 5(B) + 3(C) + 0(D) = 12"},
+      "totals": {"红": 12, "蓝": 12},
+      "ranking": ["红", "蓝"],
+      "ranking_note": "总分持平，名次按玩家名册顺序记为红在前——平票本身对名次的影响边界"
+    },
+    {
+      "resource": "tie-shared-penultimate",
+      "branch": "neighbor_recompute",
+      "game": "局二 · 相邻 A-B 边结算后同快照重算多数",
+      "tie_rule": "split",
+      "per_region": {
+        "A": "红在 A-B 放共享，A 影响力 红3:蓝2 → 红 5，蓝 3",
+        "B": "共享使 B 变 红2:蓝2 → 平票各 4",
+        "C": "红2:蓝1 → 红 5，蓝 3",
+        "D": "空 → 0"
+      },
+      "totals_arithmetic": {"红": "5(A) + 4(B) + 5(C) + 0(D) = 14", "蓝": "3(A) + 4(B) + 3(C) + 0(D) = 10"},
+      "totals": {"红": 14, "蓝": 10},
+      "ranking": ["红", "蓝"]
+    },
+    {
+      "resource": "edge-pair-one-border",
+      "branch": "ring_s1_blue_A",
+      "map": "island-four-v1-ring（四边环图）",
+      "sequence": "S1：C0 后第11手蓝在 A 落子，第12手结束计分",
+      "per_region": {
+        "A": "蓝落子后 红2:蓝3 → 蓝 5，红 3",
+        "B": "红1:蓝2 → 蓝 5，红 3",
+        "C": "红2:蓝1 → 红 5，蓝 3",
+        "D": "空 → 0"
+      },
+      "totals_arithmetic": {"红": "3(A) + 3(B) + 5(C) + 0(D) = 11", "蓝": "5(A) + 5(B) + 3(C) + 0(D) = 13"},
+      "totals": {"红": 11, "蓝": 13},
+      "ranking": ["蓝", "红"]
+    },
+    {
+      "resource": "edge-pair-one-border",
+      "branch": "ac_bridge_s2_red",
+      "map": "island-four-v2-acbridge（仅新增 A-C 一条边）",
+      "sequence": "S2：C0 后第11手红在新边 A-C 放共享，第12手结束计分",
+      "per_region": {
+        "A": "AC 共享计入 A：红3:蓝2 → 红 5，蓝 3",
+        "B": "红1:蓝2 → 蓝 5，红 3",
+        "C": "AC 共享计入 C：红3:蓝1 → 红 5，蓝 3",
+        "D": "空 → 0"
+      },
+      "totals_arithmetic": {"红": "5(A) + 3(B) + 5(C) + 0(D) = 13", "蓝": "3(A) + 5(B) + 3(C) + 0(D) = 11"},
+      "totals": {"红": 13, "蓝": 11},
+      "ranking": ["红", "蓝"],
+      "reversal": "与 S1 的 [蓝,红] 正好逆转；唯一地图输入差异是 A-C 边"
+    },
+    {
+      "resource": "two-region-lead-branch",
+      "branch": "settle_alpha_red_ties_A",
+      "game": "验收结算 α · 红追平 A",
+      "tie_rule": "split",
+      "per_region": {
+        "A": "红落子后 红2:蓝2 → 各 (5+3)//2 = 4",
+        "B": "红2:蓝1 → 红 5，蓝 3",
+        "C": "黄独占 → 黄 5",
+        "D": "空 → 0"
+      },
+      "totals_arithmetic": {"红": "4(A) + 5(B) + 0(C) + 0(D) = 9", "蓝": "4(A) + 3(B) + 0(C) + 0(D) = 7", "黄": "0 + 0 + 5(C) + 0 = 5"},
+      "totals": {"红": 9, "蓝": 7, "黄": 5},
+      "ranking": ["红", "蓝", "黄"]
+    },
+    {
+      "resource": "two-region-lead-branch",
+      "branch": "settle_beta_blue_ties_B",
+      "game": "验收结算 β · 蓝追平 B",
+      "tie_rule": "split",
+      "per_region": {
+        "A": "蓝2:红1 → 蓝 5，红 3",
+        "B": "蓝落子后 红2:蓝2 → 各 4",
+        "C": "黄独占 → 黄 5",
+        "D": "空 → 0"
+      },
+      "totals_arithmetic": {"红": "3(A) + 4(B) + 0(C) + 0(D) = 7", "蓝": "5(A) + 4(B) + 0(C) + 0(D) = 9", "黄": "0 + 0 + 5(C) + 0 = 5"},
+      "totals": {"红": 7, "蓝": 9, "黄": 5},
+      "ranking": ["蓝", "红", "黄"]
+    }
+  ],
+  "cross_boundary": {
+    "ops": "红在 A-C 放共享 + 结束计分",
+    "on_v1": "裁判拒绝：RuleError 未知边界: ['A', 'C']（v1 没有这条邻接边）",
+    "on_v2": "正常结算：红13:蓝11，名次 [红,蓝]"
+  },
+  "one_action_two_regions_case": {
+    "ops": [
+      "红 place_piece A",
+      "蓝 place_piece A",
+      "黄 place_piece B",
+      "红 place_shared A-B"
+    ],
+    "before_preview_holders": {"A": null, "B": "黄", "C": null, "D": null},
+    "after_preview_holders": {"A": "红", "B": null, "C": null, "D": null},
+    "claim": "一项 A-B 共享行动同时改变 A（平票→红多数）与 B（黄多数→平票）两个区的多数。"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "area-majority-battle-scenario/1",
+  "id": "edge-pair-one-border",
+  "name": "只差一条邻接边的两张收官版图 · 末步分支生成的名次逆转",
+  "description": "两张四区连通手绘岛图只差一处输入：v2 比 v1 多一条 A-C 中线邻接边。两图共用同一个倒数第二手 checkpoint（红12:蓝12、棋子5:5）。作者改边后裁判重算受牵连的 A、C 两区，并给出两套可复演行动顺序：v1 环图走 S1（蓝在 A 落子）得 蓝13:红11；v2 新桥走 S2（红在 A-C 放共享）得 红13:蓝11。用独立手算账单核对名次逆转。",
+  "map_source": "map_sources/island_four_v1.source.json",
+  "players": ["红", "蓝"],
+  "phase_tables": [[5, 3, 1]],
+  "config": {"mode": "frozen", "tie_rule": "split"},
+  "checkpoint": {
+    "after_turn": 10,
+    "label": "与 tie-shared-penultimate 完全相同的倒数第二手局面",
+    "same_ledger": {"provisional_totals": {"红": 12, "蓝": 12}, "piece_counts": {"红": 5, "蓝": 5}}
+  },
+  "prefix_ops": [
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "A"}
+  ],
+  "edge_pair": {
+    "map_a_source": "map_sources/island_four_v1.source.json",
+    "sequence_a_name": "S1 / 版图v1环图：第11手 蓝 在 A 北岬落子（A 变 红2:蓝3），第12手结束计分",
+    "sequence_a_ops": [
+      {"player": "蓝", "type": "place_piece", "region": "A"},
+      {"type": "end_scoring"}
+    ],
+    "map_b_source": "map_sources/island_four_v2_acbridge.source.json",
+    "sequence_b_name": "S2 / 版图v2+A-C中线桥：第11手 红 在新边 A-C 放共享棋子（A、C 同快照重算），第12手结束计分",
+    "sequence_b_ops": [
+      {"player": "红", "type": "place_shared", "border": ["A", "C"]},
+      {"type": "end_scoring"}
+    ],
+    "cross_boundary_ops": [
+      {"player": "红", "type": "place_shared", "border": ["A", "C"]},
+      {"type": "end_scoring"}
+    ],
+    "affected_by_edge_edit": ["A", "C"],
+    "hand_bill": {
+      "map_a": {"totals": {"红": 11, "蓝": 13}, "ranking": ["蓝", "红"]},
+      "map_b": {"totals": {"红": 13, "蓝": 11}, "ranking": ["红", "蓝"]}
+    }
+  },
+  "branches": [
+    {
+      "id": "ring_s1_blue_A",
+      "label": "S1 · v1 环图可复演顺序（蓝 A 落子）→ 蓝 13 : 红 11",
+      "map_source": "map_sources/island_four_v1.source.json",
+      "ops": [
+        {"player": "蓝", "type": "place_piece", "region": "A"},
+        {"type": "end_scoring"}
+      ],
+      "expected": {
+        "totals": {"红": 11, "蓝": 13},
+        "ranking": ["蓝", "红"],
+        "region_totals": {"A": {"蓝": 5, "红": 3}, "B": {"蓝": 5, "红": 3}, "C": {"红": 5, "蓝": 3}, "D": {}},
+        "cells": [
+          {"region": "A", "status": "scored", "player": "蓝", "points": 5, "place": 1, "tied": false, "public_turn": 12},
+          {"region": "A", "status": "scored", "player": "红", "points": 3, "place": 2, "tied": false, "public_turn": 12},
+          {"region": "B", "status": "scored", "player": "蓝", "points": 5, "place": 1, "tied": false, "public_turn": 12},
+          {"region": "B", "status": "scored", "player": "红", "points": 3, "place": 2, "tied": false, "public_turn": 12},
+          {"region": "C", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 12},
+          {"region": "C", "status": "scored", "player": "蓝", "points": 3, "place": 2, "tied": false, "public_turn": 12},
+          {"region": "D", "status": "empty", "public_turn": 12}
+        ]
+      }
+    },
+    {
+      "id": "ac_bridge_s2_red",
+      "label": "S2 · v2 新桥可复演顺序（红 A-C 共享）→ 红 13 : 蓝 11，名次逆转",
+      "map_source": "map_sources/island_four_v2_acbridge.source.json",
+      "ops": [
+        {"player": "红", "type": "place_shared", "border": ["A", "C"]},
+        {"type": "end_scoring"}
+      ],
+      "expected": {
+        "totals": {"红": 13, "蓝": 11},
+        "ranking": ["红", "蓝"],
+        "region_totals": {"A": {"红": 5, "蓝": 3}, "B": {"蓝": 5, "红": 3}, "C": {"红": 5, "蓝": 3}, "D": {}},
+        "cells": [
+          {"region": "A", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 12},
+          {"region": "A", "status": "scored", "player": "蓝", "points": 3, "place": 2, "tied": false, "public_turn": 12},
+          {"region": "B", "status": "scored", "player": "蓝", "points": 5, "place": 1, "tied": false, "public_turn": 12},
+          {"region": "B", "status": "scored", "player": "红", "points": 3, "place": 2, "tied": false, "public_turn": 12},
+          {"region": "C", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 12},
+          {"region": "C", "status": "scored", "player": "蓝", "points": 3, "place": 2, "tied": false, "public_turn": 12},
+          {"region": "D", "status": "empty", "public_turn": 12}
+        ]
+      }
+    }
+  ]
+}

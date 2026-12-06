@@ -1,0 +1,104 @@
+{
+  "schema": "area-majority-battle-scenario/1",
+  "id": "two-region-lead-branch",
+  "name": "两区并列领先残局 · 玩家可走出两种结算（验收用）",
+  "description": "倒数第二手 checkpoint：A 北岬由蓝领先（红1:蓝2）、B 东湾由红领先（红2:蓝1），两区是并列的领先战区；C 南礁归黄，D 西林空。当前手算总分 红8:蓝8:黄5。玩家可选择让红在 A 追平（结算 α：红9:蓝7:黄5，红第一），或让蓝在 B 追平（结算 β：红7:蓝9:黄5，蓝第一）。界面可切换玩家与工具自由落末步，也可运行预置分支并用独立手账核对。",
+  "map_source": "map_sources/island_four_v1.source.json",
+  "players": ["红", "蓝", "黄"],
+  "phase_tables": [[5, 3, 1]],
+  "config": {"mode": "frozen", "tie_rule": "split"},
+  "acceptance": {
+    "condition": "制作一个两区并列领先的残局，让玩家能走出两种结算",
+    "lead_regions": ["A", "B"],
+    "two_settlements": ["settle_alpha_red_ties_A", "settle_beta_blue_ties_B"]
+  },
+  "checkpoint": {
+    "after_turn": 7,
+    "label": "倒数第二手=第7手：黄在 C 落子；A/B 两区分别由蓝、红多数领先，总分 8:8:5"
+  },
+  "prefix_ops": [
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "B"},
+    {"player": "红", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "黄", "type": "place_piece", "region": "C"}
+  ],
+  "branches": [
+    {
+      "id": "settle_alpha_red_ties_A",
+      "label": "结算 α · 红在 A 追平 2:2（平分）→ 红 9 : 蓝 7 : 黄 5",
+      "tie_rule": "split",
+      "ops": [
+        {"player": "红", "type": "place_piece", "region": "A"},
+        {"type": "end_scoring"}
+      ],
+      "narrative": "A 由 红1:蓝2 变为 红2:蓝2，平票平分 (5+3)//2=4；B 维持红多数（红5蓝3）；C 黄独占 5。",
+      "expected": {
+        "totals": {"红": 9, "蓝": 7, "黄": 5},
+        "ranking": ["红", "蓝", "黄"],
+        "region_totals": {"A": {"红": 4, "蓝": 4}, "B": {"红": 5, "蓝": 3}, "C": {"黄": 5}, "D": {}},
+        "cells": [
+          {"region": "A", "status": "scored", "player": "红", "points": 4, "place": 1, "tied": true, "public_turn": 9},
+          {"region": "A", "status": "scored", "player": "蓝", "points": 4, "place": 1, "tied": true, "public_turn": 9},
+          {"region": "B", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 9},
+          {"region": "B", "status": "scored", "player": "蓝", "points": 3, "place": 2, "tied": false, "public_turn": 9},
+          {"region": "C", "status": "scored", "player": "黄", "points": 5, "place": 1, "tied": false, "public_turn": 9},
+          {"region": "D", "status": "empty", "public_turn": 9}
+        ]
+      }
+    },
+    {
+      "id": "settle_beta_blue_ties_B",
+      "label": "结算 β · 蓝在 B 追平 2:2（平分）→ 红 7 : 蓝 9 : 黄 5",
+      "tie_rule": "split",
+      "ops": [
+        {"player": "蓝", "type": "place_piece", "region": "B"},
+        {"type": "end_scoring"}
+      ],
+      "narrative": "B 由 红2:蓝1 变为 红2:蓝2，平票平分各 4；A 维持蓝多数（蓝5红3）；C 黄独占 5。名次逆转为 [蓝,红,黄]。",
+      "expected": {
+        "totals": {"红": 7, "蓝": 9, "黄": 5},
+        "ranking": ["蓝", "红", "黄"],
+        "region_totals": {"A": {"蓝": 5, "红": 3}, "B": {"红": 4, "蓝": 4}, "C": {"黄": 5}, "D": {}},
+        "cells": [
+          {"region": "A", "status": "scored", "player": "蓝", "points": 5, "place": 1, "tied": false, "public_turn": 9},
+          {"region": "A", "status": "scored", "player": "红", "points": 3, "place": 2, "tied": false, "public_turn": 9},
+          {"region": "B", "status": "scored", "player": "红", "points": 4, "place": 1, "tied": true, "public_turn": 9},
+          {"region": "B", "status": "scored", "player": "蓝", "points": 4, "place": 1, "tied": true, "public_turn": 9},
+          {"region": "C", "status": "scored", "player": "黄", "points": 5, "place": 1, "tied": false, "public_turn": 9},
+          {"region": "D", "status": "empty", "public_turn": 9}
+        ]
+      }
+    },
+    {
+      "id": "alpha_controller_keep",
+      "label": "α 变体 · 同一追平动作改用即时控制者保留 → 红 10 : 蓝 6 : 黄 5",
+      "tie_rule": "controller",
+      "ops": [
+        {"player": "红", "type": "place_piece", "region": "A"},
+        {"type": "end_scoring"}
+      ],
+      "expected": {
+        "totals": {"红": 10, "蓝": 6, "黄": 5},
+        "ranking": ["红", "蓝", "黄"],
+        "region_totals": {"A": {"红": 5, "蓝": 3}, "B": {"红": 5, "蓝": 3}, "C": {"黄": 5}, "D": {}}
+      }
+    },
+    {
+      "id": "beta_controller_keep",
+      "label": "β 变体 · 同一追平动作改用即时控制者保留 → 红 6 : 蓝 10 : 黄 5",
+      "tie_rule": "controller",
+      "ops": [
+        {"player": "蓝", "type": "place_piece", "region": "B"},
+        {"type": "end_scoring"}
+      ],
+      "expected": {
+        "totals": {"红": 6, "蓝": 10, "黄": 5},
+        "ranking": ["蓝", "红", "黄"],
+        "region_totals": {"A": {"蓝": 5, "红": 3}, "B": {"蓝": 5, "红": 3}, "C": {"黄": 5}, "D": {}}
+      }
+    }
+  ]
+}

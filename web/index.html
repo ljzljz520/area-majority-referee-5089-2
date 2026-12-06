@@ -2,16 +2,20 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>区域多数 · 四区连通手绘岛图</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>区域多数 · 地图与边缘战局包</title>
+<link rel="icon" href="data:,">
 <style>
   body { margin: 0; font-family: "Kaiti SC", "STKaiti", "KaiTi", serif; background: #f4efe3; color: #3a3226; }
   header { padding: 10px 18px; background: #e7dcc2; border-bottom: 2px solid #c9b787; }
   h1 { font-size: 20px; margin: 0 0 8px; }
   h2 { font-size: 15px; margin: 0 0 6px; border-bottom: 1px dashed #b8a67a; padding-bottom: 3px; }
-  #controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+  #controls, #controls2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; margin-top: 6px; }
   button, select { font-family: inherit; font-size: 14px; background: #fff7e0; border: 1px solid #a08c5a;
     border-radius: 6px; padding: 4px 10px; cursor: pointer; }
   button:hover { background: #f3e6c0; }
+  button.primary { background: #e8cf8f; font-weight: bold; }
+  button.branchBtn { display: block; width: 100%; text-align: left; margin: 4px 0; padding: 6px 8px; font-size: 13px; }
   .pbtn.sel { background: #e8cf8f; font-weight: bold; }
   main { display: flex; gap: 14px; padding: 14px 18px; align-items: flex-start; }
   #mapWrap { flex: 0 0 auto; position: relative; }
@@ -21,22 +25,40 @@
   .border { cursor: pointer; }
   .rlabel { font-size: 22px; text-anchor: middle; fill: #4a3f2a; pointer-events: none; }
   .infl { font-size: 13px; text-anchor: middle; fill: #6a5b3a; pointer-events: none; }
-  aside { flex: 1; min-width: 340px; display: flex; flex-direction: column; gap: 12px; }
-  aside section { background: #fbf6e8; border: 1px solid #c9b787; border-radius: 8px; padding: 8px 12px; }
+  aside { flex: 1; min-width: 360px; display: flex; flex-direction: column; gap: 12px; }
+  aside section, .compareWrap { background: #fbf6e8; border: 1px solid #c9b787; border-radius: 8px; padding: 8px 12px; }
   table { border-collapse: collapse; width: 100%; font-size: 13px; }
   th, td { border: 1px solid #d8c9a0; padding: 3px 6px; text-align: center; }
   th { background: #efe3c2; }
   .chip { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
   #banner { margin-top: 8px; padding: 6px 10px; background: #f0dfc0; border: 1px solid #b89b5e;
     border-radius: 6px; font-size: 14px; }
-  #replayBar { margin-top: 8px; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+  #replayBar { margin-top: 8px; display: flex; gap: 8px; align-items: center; font-size: 14px; flex-wrap: wrap; }
   #hint { font-size: 13px; color: #7a5a20; min-height: 18px; margin-top: 4px; }
   #grid { max-height: 300px; overflow-y: auto; display: block; }
+  #regionBills { max-height: 260px; overflow-y: auto; }
+  .muted { color: #8a7a55; font-size: 13px; }
+  .bill-ok { color: #2f7d46; font-weight: bold; }
+  .bill-bad { color: #b3372f; font-weight: bold; }
+  #billCheck { font-size: 13px; margin-top: 6px; }
+  #billCheck pre { white-space: pre-wrap; margin: 4px 0; color: #b3372f; }
+  .accept-box { font-size: 13px; margin-top: 6px; line-height: 1.7; }
+  .compareWrap { margin: 0 18px 18px; }
+  .cmpCards { display: flex; gap: 14px; flex-wrap: wrap; }
+  .cmpCard { flex: 1; min-width: 420px; border: 2px solid #c9b787; border-radius: 8px; padding: 8px 10px; background: #fffaf0; }
+  .cmpCard.win { border-color: #2f7d46; }
+  .cmpCard h3 { margin: 0 0 4px; font-size: 14px; }
+  .cmpCard .seq { font-size: 12px; color: #6a5b3a; margin-bottom: 6px; }
+  .cmpSvgWrap svg { width: 100%; max-width: 420px; border-width: 2px; }
+  .diffBox { background: #f0e6cf; border: 1px dashed #b89b5e; border-radius: 6px; padding: 6px 10px; font-size: 13px; margin-bottom: 10px; }
+  .tag-ok { color: #2f7d46; font-weight: bold; }
+  .tag-bad { color: #b3372f; font-weight: bold; }
+  .small { font-size: 12px; color: #6a5b3a; }
 </style>
 </head>
 <body>
 <header>
-  <h1>区域多数 · 四区连通手绘岛图</h1>
+  <h1>区域多数 · 地图与边缘战局包（四区连通手绘岛图）</h1>
   <div id="controls">
     <label>工具
       <select id="tool">
@@ -48,11 +70,27 @@
       </select>
     </label>
     <span>玩家</span><span id="playerBtns"></span>
-    <button id="btnEnd">结束计分</button>
+    <button id="btnEnd" class="primary">结束计分</button>
     <button id="btnPhase">推进阶段</button>
     <button id="btnMode">计分方式</button>
+    <button id="btnTie">平票裁定</button>
     <button id="btnRetry">重试入口</button>
     <button id="btnSample">载入小样</button>
+  </div>
+  <div id="controls2">
+    <label>地图源件版本
+      <select id="mapSelect"></select>
+    </label>
+    <button id="btnMapLoad">载入地图版本（重置棋盘）</button>
+    <button id="btnDraft">查看 SVG 图块稿</button>
+    <span style="width:1px;height:20px;background:#c9b787"></span>
+    <label>战局资源
+      <select id="packSelect"></select>
+    </label>
+    <button id="btnPackLoad" class="primary">从倒数第二手开局</button>
+    <button id="btnPackVerify">核对手账（全包）</button>
+    <button id="btnCompare">并排核对一条边</button>
+    <button id="btnAccept">验收用例：一项行动改两区</button>
   </div>
   <div id="hint"></div>
 </header>
@@ -70,18 +108,30 @@
   </section>
   <aside>
     <section><h2>阶段与分值表</h2><div id="phaseInfo"></div></section>
-    <section><h2>总分</h2><div id="totals"></div></section>
-    <section><h2>终局计分格</h2><table id="grid"></table></section>
+    <section><h2>总分与名次</h2><div id="totals"></div></section>
+    <section>
+      <h2>战局包 · 平票与边缘结算</h2>
+      <div id="packInfo" class="small"></div>
+      <div id="branchBtns"><span class="muted">选择上方战局资源后点“从倒数第二手开局”</span></div>
+      <div id="billCheck"></div>
+      <div id="acceptReport"></div>
+    </section>
+    <section><h2>逐区独立复算账单</h2><div id="regionBills"></div></section>
+    <section><h2>终局计分格（可直接查看）</h2><table id="grid"></table></section>
     <section><h2>本轮次序</h2><div id="order"></div></section>
     <section><h2>两种计分的分歧点</h2><div id="divergence"></div></section>
   </aside>
 </main>
+<section class="compareWrap" id="compareWrap" hidden>
+  <h2>两张只差一条邻接边的收官版图 · 终局计分格并排核对</h2>
+  <div id="compareDiff"></div>
+  <div class="cmpCards" id="compareCards"></div>
+</section>
 <script>
 const $ = id => document.getElementById(id);
 const PALETTE = ["#d94f3d", "#3d6fd9", "#c9932b", "#4d9f6a"];
-const REGION_FILLS = {A: "#d3e8d7", B: "#cfdff0", C: "#f0dcc0", D: "#e5d5ec"};
-let MAP, REGIONS, NAMES, PLAYERS, TABLES;
-let COLORS = {};
+let MAP = null, MAPS = [], REGIONS = [], NAMES = {};
+let PLAYERS = [], COLORS = {};
 let LIVE = null;    // 服务器实时状态
 let STATE = null;   // 当前视图（实时或回放）
 let TOOL = "piece";
@@ -102,11 +152,32 @@ async function api(path, body) {
 }
 
 function hint(msg) { $("hint").textContent = msg; }
+function fmtTotals(t) { return PLAYERS.map(p => `${p}${t[p] || 0}`).join("　"); }
+
+function applyMap(m) {
+  if (!m) return;
+  MAP = m;
+  REGIONS = m.region_order || Object.keys(m.regions || {});
+  NAMES = {};
+  for (const r of REGIONS) NAMES[r] = (m.regions[r] && m.regions[r].name) || r;
+}
+function syncPlayers(players) {
+  if (!players || !players.length) return;
+  PLAYERS = players.slice();
+  PLAYERS.forEach((p, i) => { if (!COLORS[p]) COLORS[p] = PALETTE[i % PALETTE.length]; });
+  if (!PLAYERS.includes(PLAYER)) PLAYER = PLAYERS[0];
+  renderPlayers();
+}
+function adoptState(d) {
+  if (d.map) applyMap(d.map);
+  if (d.players) syncPlayers(d.players);
+  STATE = d;
+}
 
 async function act(op) {
   op.player = PLAYER;
-  LIVE = STATE = await api("/api/action", op);
-  render();
+  const d = await api("/api/action", op);
+  LIVE = d; adoptState(d); render();
 }
 
 async function regionClick(r) {
@@ -124,66 +195,79 @@ async function borderClick(key) {
   else if (TOOL === "remove_shared") await act({type: "remove_shared", border: key.split("-")});
 }
 
-function drawMap() {
+function mapSVGString(m, state, interactive) {
   const s = [];
-  s.push(`<path d="${MAP.island}" fill="#ead9ae" stroke="#c9b787" stroke-width="3"/>`);
-  for (const [key, pt] of Object.entries(MAP.borderPoints)) {
+  s.push(`<path d="${m.island}" fill="#ead9ae" stroke="#c9b787" stroke-width="3"/>`);
+  for (const [key, pt] of Object.entries(m.borderPoints || {})) {
     const [a, b] = key.split("-");
-    const ca = MAP.regions[a].label, cb = MAP.regions[b].label;
+    const ca = m.regions[a].label, cb = m.regions[b].label;
     s.push(`<path d="M${ca[0]},${ca[1]} Q${pt[0]},${pt[1]} ${cb[0]},${cb[1]}" fill="none"
       stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>`);
   }
-  for (const r of REGIONS) {
-    const g = MAP.regions[r];
-    s.push(`<path d="${g.d}" fill="${REGION_FILLS[r]}" stroke="#8a7a55" stroke-width="2"
+  for (const r of (m.region_order || Object.keys(m.regions))) {
+    const g = m.regions[r];
+    s.push(`<path d="${g.d}" fill="${g.fill || "#d3e8d7"}" stroke="#8a7a55" stroke-width="2"
       stroke-dasharray="7 5" class="region" data-region="${r}"/>`);
-    s.push(`<text class="rlabel" x="${g.label[0]}" y="${g.label[1]}">${NAMES[r]}</text>`);
-    const inf = STATE.influence[r] || {};
+    s.push(`<text class="rlabel" x="${g.label[0]}" y="${g.label[1]}">${g.name || NAMES[r]}</text>`);
+    const inf = (state && state.influence && state.influence[r]) || {};
     const txt = PLAYERS.filter(p => inf[p]).map(p => `${p}${inf[p]}`).join("　");
     s.push(`<text class="infl" x="${g.label[0]}" y="${g.label[1] + 22}">${txt}</text>`);
-    (STATE.board.regions[r] || []).forEach((pc, i) => {
+    const pieces = (state && state.board && state.board.regions[r]) || [];
+    pieces.forEach((pc, i) => {
       const ang = -Math.PI / 2 + i * Math.PI * 2 / 8;
       const x = (g.label[0] + Math.cos(ang) * 44).toFixed(1);
       const y = (g.label[1] + Math.sin(ang) * 44).toFixed(1);
       if (pc.kind === "marker") {
         s.push(`<polygon points="${x},${y - 11} ${x - 10},${y + 8} ${x + 10},${y + 8}"
-          fill="${COLORS[pc.player]}" stroke="#333" stroke-width="1"/>`);
+          fill="${COLORS[pc.player] || "#999"}" stroke="#333" stroke-width="1"/>`);
       } else {
-        s.push(`<circle cx="${x}" cy="${y}" r="10" fill="${COLORS[pc.player]}" stroke="#333" stroke-width="1"/>`);
+        s.push(`<circle cx="${x}" cy="${y}" r="10" fill="${COLORS[pc.player] || "#999"}" stroke="#333" stroke-width="1"/>`);
       }
     });
   }
-  for (const [key, pt] of Object.entries(MAP.borderPoints)) {
+  for (const [key, pt] of Object.entries(m.borderPoints || {})) {
     s.push(`<circle cx="${pt[0]}" cy="${pt[1]}" r="17" fill="#fff7e0" stroke="#8a7a55"
       stroke-width="2" class="border" data-border="${key}"/>`);
-    (STATE.board.borders[key] || []).forEach((pc, i) => {
+    const pieces = (state && state.board && state.board.borders && state.board.borders[key]) || [];
+    pieces.forEach((pc, i) => {
       const x = pt[0] - 8 + i * 16;
-      s.push(`<circle cx="${x}" cy="${pt[1]}" r="7" fill="${COLORS[pc.player]}" stroke="#333" stroke-width="1"/>`);
+      s.push(`<circle cx="${x}" cy="${pt[1]}" r="7" fill="${COLORS[pc.player] || "#999"}" stroke="#333" stroke-width="1"/>`);
     });
   }
-  $("map").innerHTML = s.join("");
+  return s.join("");
+}
+
+function drawMap() {
+  const m = STATE.map || MAP;
+  $("map").innerHTML = mapSVGString(m, STATE, true);
 }
 
 function renderPanels() {
   const modeName = STATE.mode === "frozen" ? "冻结版图" : "逐区即时计分";
-  $("phaseInfo").textContent = `第 ${STATE.phase} 阶段 · 已冻结分值表 [${STATE.table.join(" / ")}] · ${modeName}`;
+  const tieName = STATE.tie_rule === "controller" ? "平票=即时控制者保留" : "平票=平分名次";
+  $("phaseInfo").textContent = `第 ${STATE.phase} 阶段 · 分值表 [${STATE.table.join(" / ")}] · ${modeName} · ${tieName} · 地图 ${STATE.map ? STATE.map.id : ""}`;
   $("btnMode").textContent = "计分方式: " + modeName;
+  $("btnTie").textContent = "平票裁定: " + (STATE.tie_rule === "controller" ? "控制者保留" : "平分");
 
   let h = "<table><tr><th>玩家</th><th>总分</th></tr>";
   for (const p of PLAYERS) {
-    h += `<tr><td><span class="chip" style="background:${COLORS[p]}"></span>${p}</td>
+    h += `<tr><td><span class="chip" style="background:${COLORS[p] || "#999"}"></span>${p}</td>
       <td>${STATE.totals[p] || 0}</td></tr>`;
   }
-  h += `</table><div>名次：${STATE.ranking.join(" &gt; ")}</div>`;
+  h += `</table><div>名次：${(STATE.ranking || []).join(" &gt; ")}</div>`;
   $("totals").innerHTML = h;
+
+  renderRegionBills();
 
   let g = "<tr><th>区域</th><th>名次</th><th>所属玩家</th><th>分值</th><th>阶段</th><th>公开时点</th></tr>";
   for (const c of STATE.grid) {
-    const when = `第${c.public_turn}回合 ${c.public_time ? c.public_time.slice(11, 19) : ""}`;
+    const when = `第${c.public_turn}回合`;
+    const rname = (STATE.map && STATE.map.regions[c.region] && STATE.map.regions[c.region].name) || NAMES[c.region] || c.region;
     if (c.status === "empty") {
-      g += `<tr><td>${NAMES[c.region]}</td><td colspan="3">空区 · 无人获奖</td><td>${c.phase}</td><td>${when}</td></tr>`;
+      g += `<tr><td>${rname}</td><td colspan="3">空区 · 无人获奖</td><td>${c.phase}</td><td>${when}</td></tr>`;
     } else {
-      g += `<tr><td>${NAMES[c.region]}</td><td>第${c.place}名${c.tied ? "(并列)" : ""}</td>
+      const mark = c.tie_broken ? "(控制者保留)" : (c.tied ? "(并列)" : "");
+      g += `<tr><td>${rname}</td><td>第${c.place}名${mark}</td>
         <td>${c.player}</td><td>${c.points}</td><td>${c.phase}</td><td>${when}</td></tr>`;
     }
   }
@@ -206,9 +290,102 @@ function renderPanels() {
 
   const banner = $("banner");
   if (REPLAY) { banner.hidden = false; banner.textContent = `重放中：第 ${REPLAY.n} / ${REPLAY.total} 步（只读）`; }
-  else if (STATE.ended) { banner.hidden = false; banner.textContent = "计分已结束 · 可用重试入口重新开始"; }
+  else if (STATE.ended) { banner.hidden = false; banner.textContent = "计分已结束 · 可用重试入口或重新从战局资源开局"; }
   else banner.hidden = true;
   $("replayPos").textContent = REPLAY ? `${REPLAY.n}/${REPLAY.total}` : "-";
+
+  renderPack();
+}
+
+function renderRegionBills() {
+  const bills = STATE.region_bills || [];
+  let h = "<table><tr><th>区域</th><th>影响力</th><th>平票裁定</th><th>逐区奖项</th><th>区合计</th></tr>";
+  const sum = {};
+  for (const b of bills) {
+    const inf = Object.entries(b.influence || {}).filter(([p, v]) => v > 0)
+      .map(([p, v]) => `${p}${v}`).join(" ") || "—";
+    const rule = b.tie_rule === "controller" ? `控制者 ${b.controller || "—"}` : "平分";
+    const awards = (b.awards || []).length
+      ? b.awards.map(a => `${a.player} ${a.points}${a.tie_broken ? "★" : ""}`).join("，")
+      : "空区";
+    h += `<tr><td>${b.name || b.region}(${b.region})</td><td>${inf}</td><td>${rule}</td><td>${awards}</td><td>${b.points_sum}</td></tr>`;
+    for (const a of b.awards || []) sum[a.player] = (sum[a.player] || 0) + a.points;
+  }
+  h += "</table>";
+  const gridSum = {};
+  for (const c of STATE.grid) if (c.status === "scored") gridSum[c.player] = (gridSum[c.player] || 0) + c.points;
+  const gridOk = PLAYERS.every(p => (gridSum[p] || 0) === (STATE.totals[p] || 0));
+  h += `<div class="small" style="margin-top:4px">终局计分格相加：${fmtTotals(gridSum)} ｜ 已结算总分：${fmtTotals(STATE.totals)} ` +
+       `<span class="${gridOk ? "bill-ok" : "bill-bad"}">${gridOk ? "✓ 可逐区独立复算" : "✗"}</span></div>`;
+  h += `<div class="small">当前版图试算合计（未结算/当前裁定）：${fmtTotals(sum)}</div>`;
+  $("regionBills").innerHTML = h;
+}
+
+function renderPack() {
+  const ctx = STATE.pack_ctx;
+  const info = $("packInfo");
+  const box = $("branchBtns");
+  if (!ctx) {
+    info.textContent = "";
+    box.innerHTML = '<span class="muted">选择上方战局资源后点“从倒数第二手开局”</span>';
+    return;
+  }
+  info.innerHTML = `<b>${ctx.name}</b><br>` +
+    (ctx.checkpoint ? `checkpoint 第 ${ctx.checkpoint.turn} 手 · ` +
+      `开局试算 ${ctx.checkpoint.provisional_totals ? fmtTotals(ctx.checkpoint.provisional_totals) : ""} · ` : "") +
+    `裁定：${ctx.tie_rule === "controller" ? "即时控制者保留" : "平分"}`;
+  box.innerHTML = (ctx.branches || []).map(b =>
+    `<button class="branchBtn ${ctx.active_branch === b.id ? "primary" : ""}" data-b="${b.id}">${b.label}</button>`
+  ).join("");
+  box.querySelectorAll(".branchBtn").forEach(btn => {
+    btn.onclick = () => runBranch(ctx.scenario_id, btn.dataset.b);
+  });
+}
+
+function renderAcceptance(acc) {
+  if (!acc) { $("acceptReport").innerHTML = ""; return; }
+  const h = m => Object.entries(m).map(([r, p]) => `${NAMES[r] || r}=${p || "平票/无主"}`).join("，");
+  $("acceptReport").innerHTML =
+    `<div class="accept-box">验收用例（一项行动改变两个区的多数）：<br>` +
+    `行动前多数：${h(acc.before_holders)}<br>` +
+    `红在 A-B 放共享后多数：${h(acc.after_holders)}<br>` +
+    `<span class="${acc.changes_two_regions ? "bill-ok" : "bill-bad"}">` +
+    `${acc.changes_two_regions ? "✓ A 与 B 两区多数同时改变" : "✗ 未改变两区"}</span>` +
+    `（当前为行动后局面，可点“结束计分”查看计分格）</div>`;
+}
+
+function renderCompare(cmp) {
+  const d = cmp.diff;
+  $("compareWrap").hidden = false;
+  $("compareDiff").innerHTML =
+    `<div class="diffBox">单输入差异：<b>${d.base_id}</b> → <b>${d.edited_id}</b><br>` +
+    `新增邻接边：<span class="tag-ok">${d.added_borders.join(", ") || "无"}</span>；` +
+    `删除：${d.removed_borders.join(", ") || "无"}；区域路径/标签/岛轮廓改动：${d.region_changes.length + (d.island_changed ? 1 : 0)} 处<br>` +
+    `裁判重算受牵连区域：<b>${d.affected_regions.map(r => NAMES[r] || r).join("、")}</b>（${d.affected_regions.join(" / ")}）；` +
+    `严格“只改一处输入”：<span class="${d.one_input_change ? "tag-ok" : "tag-bad"}">${d.one_input_change ? "是 ✓" : "否 ✗"}</span><br>` +
+    `名次逆转：${cmp.reversal.rankings_reverse ? '<span class="tag-ok">是 ✓</span>' : "否"}；` +
+    `跨边界试验：v1 执行 A-C 末步 → ${cmp.cross_boundary.on_map_a.rejected ? "裁判拒绝（" + cmp.cross_boundary.on_map_a.error + "）" : "未拒绝"}，` +
+    `v2 同行动 → ${JSON.stringify(cmp.cross_boundary.on_map_b.totals)} ${cmp.cross_boundary.on_map_b.ranking.join(">")}`
+    + `</div>`;
+  $("compareCards").innerHTML = cmp.cards.map((c, i) => {
+    let rows = "<tr><th>区域</th><th>名次</th><th>玩家</th><th>分值</th></tr>";
+    for (const cell of c.grid) {
+      const rn = (c.map.regions[cell.region] && c.map.regions[cell.region].name) || cell.region;
+      if (cell.status === "empty") rows += `<tr><td>${rn}</td><td colspan="3">空区</td></tr>`;
+      else rows += `<tr><td>${rn}</td><td>第${cell.place}名${cell.tied ? "(并列)" : ""}</td><td>${cell.player}</td><td>${cell.points}</td></tr>`;
+    }
+    return `<div class="cmpCard ${i === 1 && cmp.reversal.rankings_reverse ? "win" : ""}">
+      <h3>卡片${i + 1}｜${c.map_name}</h3>
+      <div class="seq">${c.sequence}<br><span class="small">源件：${c.map_file || c.map_id}</span></div>
+      <div class="cmpSvgWrap"><svg viewBox="${c.map.viewBox}" style="width:100%;max-width:420px">${mapSVGString(c.map, {
+        influence: Object.fromEntries(c.region_bills.map(b => [b.region, b.influence])),
+        board: {regions: {}, borders: {}},
+      }, false)}</svg></div>
+      <div>总分：<b>${Object.entries(c.totals).map(([p, v]) => `${p} ${v}`).join("　")}</b>｜名次：<b>${c.ranking.join(" &gt; ")}</b></div>
+      <table style="margin-top:6px">${rows}</table>
+    </div>`;
+  }).join("");
+  $("compareWrap").scrollIntoView({behavior: "smooth", block: "start"});
 }
 
 function render() { drawMap(); renderPanels(); }
@@ -216,7 +393,7 @@ function render() { drawMap(); renderPanels(); }
 function renderPlayers() {
   $("playerBtns").innerHTML = PLAYERS.map(p =>
     `<button class="pbtn ${p === PLAYER ? "sel" : ""}" data-p="${p}"
-      style="border-width:2px;border-color:${COLORS[p]}">${p}</button>`).join("");
+      style="border-width:2px;border-color:${COLORS[p] || "#999"}">${p}</button>`).join("");
 }
 
 async function stepReplay(d) {
@@ -224,20 +401,46 @@ async function stepReplay(d) {
   let n = REPLAY ? REPLAY.n + d : (d > 0 ? 1 : total - 1);
   if (n >= total) { REPLAY = null; STATE = LIVE; render(); return; }
   n = Math.max(0, n);
-  STATE = await api("/api/replay/step", {n, mode: LIVE.mode});
+  const d2 = await api("/api/replay/step", {n, mode: LIVE.mode});
+  adoptState(d2);
   REPLAY = {n, total};
   render();
 }
 
+async function loadPackList() {
+  const d = await api("/api/pack", {});
+  MAPS = d.maps || MAPS;
+  $("mapSelect").innerHTML = MAPS.map(m => `<option value="${m.id}">${m.name}（${m.border_count}边）</option>`).join("");
+  if (STATE && STATE.map) $("mapSelect").value = STATE.map.id;
+  $("packSelect").innerHTML = d.resources.map(r =>
+    `<option value="${r.id}">${r.title || r.name}（${r.checkpoint_turn}手 checkpoint · ${r.branches.length}分支）</option>`).join("");
+}
+
+async function runBranch(id, bid) {
+  try {
+    const d = await api("/api/pack/branch", {id, branch_id: bid});
+    LIVE = d; adoptState(d); render();
+    const r = d.pack_result;
+    $("billCheck").innerHTML =
+      `<div class="${r.status === "ok" ? "bill-ok" : "bill-bad"}">手账核对：${r.status === "ok" ? "通过 ✓" : "不一致 ✗"}</div>` +
+      `<div>${r.label}</div><div>总分 ${fmtTotals(r.totals)}｜名次 ${r.ranking.join(" &gt; ")}</div>` +
+      (r.problems.length ? `<pre>${r.problems.join("\n")}</pre>` : "");
+  } catch (e) { console.error("runBranch failed", e); }
+}
+
 async function init() {
   const m = await api("/api/map");
-  MAP = m.map; REGIONS = m.regions; NAMES = m.names; PLAYERS = m.players; TABLES = m.tables;
+  applyMap(m.map);
+  MAPS = m.maps || [];
+  PLAYERS = m.players || [];
   PLAYERS.forEach((p, i) => COLORS[p] = PALETTE[i % PALETTE.length]);
   PLAYER = PLAYERS[0];
   renderPlayers();
 
   LIVE = STATE = await api("/api/state");
+  adoptState(STATE);
   render();
+  await loadPackList();
 
   $("tool").onchange = ev => { TOOL = ev.target.value; MOVE_FROM = null; hint(""); };
   $("playerBtns").onclick = ev => {
@@ -254,22 +457,67 @@ async function init() {
     } catch (e) {}
   });
   $("btnEnd").onclick = async () => {
-    try { LIVE = STATE = await api("/api/action", {type: "end_scoring"}); REPLAY = null; render(); } catch (e) {}
+    try { const d = await api("/api/action", {type: "end_scoring"}); LIVE = d; adoptState(d); REPLAY = null; render(); } catch (e) {}
   };
   $("btnPhase").onclick = async () => {
-    try { LIVE = STATE = await api("/api/action", {type: "advance_phase"}); render(); } catch (e) {}
+    try { const d = await api("/api/action", {type: "advance_phase"}); LIVE = d; adoptState(d); render(); } catch (e) {}
   };
   $("btnMode").onclick = async () => {
     const next = STATE.mode === "frozen" ? "immediate" : "frozen";
-    try { LIVE = STATE = await api("/api/mode", {mode: next}); render(); } catch (e) {}
+    try { const d = await api("/api/mode", {mode: next}); LIVE = d; adoptState(d); render(); } catch (e) {}
+  };
+  $("btnTie").onclick = async () => {
+    const next = STATE.tie_rule === "controller" ? "split" : "controller";
+    try { const d = await api("/api/tie_rule", {tie_rule: next}); LIVE = d; adoptState(d); render();
+      hint(next === "controller" ? "平票裁定已切换：最近影响该区的行动玩家保留头名" : "平票裁定已切换：并列者平分所占名次分值"); } catch (e) {}
   };
   $("btnRetry").onclick = async () => {
     REPLAY = null; MOVE_FROM = null; hint("");
-    LIVE = STATE = await api("/api/reset", {}); render();
+    const d = await api("/api/reset", {}); LIVE = d; adoptState(d); render();
+    $("billCheck").textContent = ""; $("acceptReport").innerHTML = "";
   };
   $("btnSample").onclick = async () => {
     REPLAY = null; MOVE_FROM = null; hint("");
-    LIVE = STATE = await api("/api/load_scenario", {}); render();
+    const d = await api("/api/load_scenario", {}); LIVE = d; adoptState(d); render();
+  };
+  $("btnMapLoad").onclick = async () => {
+    const id = $("mapSelect").value;
+    REPLAY = null; MOVE_FROM = null;
+    try { const d = await api("/api/map/load", {id}); LIVE = d; adoptState(d); render();
+      hint("已载入地图源件版本：" + d.map.name + "（棋盘已重置，可自由操作）"); } catch (e) {}
+  };
+  $("btnDraft").onclick = () => {
+    const id = (STATE.map && STATE.map.id) || MAP.id;
+    window.open(`/api/map/draft.svg?id=${encodeURIComponent(id)}`, "_blank");
+  };
+  $("btnPackLoad").onclick = async () => {
+    const id = $("packSelect").value;
+    const tie = $("btnTie").textContent.includes("控制者") ? "controller" : "split";
+    REPLAY = null; MOVE_FROM = null; $("acceptReport").innerHTML = "";
+    try {
+      const d = await api("/api/pack/load", {id, tie_rule: tie});
+      LIVE = d; adoptState(d); render();
+      hint("已从倒数第二手 checkpoint 开局：可直接在地图上走末步，或点击战局分支按钮看两种结算");
+    } catch (e) {}
+  };
+  $("btnPackVerify").onclick = async () => {
+    try {
+      const rep = await api("/api/pack/verify", {});
+      $("billCheck").innerHTML =
+        `<div class="${rep.ok ? "bill-ok" : "bill-bad"}">全包手账核对：${rep.ok ? "全部通过 ✓" : "存在不一致 ✗"}</div>` +
+        rep.resources.map(r => `<div>${r.id}：` + r.branches.map(b =>
+          `${b.id}=${b.status === "ok" ? "✓" : "✗"}`).join("，") + `</div>`).join("");
+    } catch (e) {}
+  };
+  $("btnCompare").onclick = async () => {
+    try { const cmp = await api("/api/compare/edge", {}); renderCompare(cmp); } catch (e) {}
+  };
+  $("btnAccept").onclick = async () => {
+    try {
+      const d = await api("/api/acceptance/case", {});
+      LIVE = d; adoptState(d); render(); renderAcceptance(d.acceptance);
+      hint("验收用例已载入：红的 A-B 共享棋子一项行动同时改变 A、B 两区多数");
+    } catch (e) { console.error("acceptance case failed", e); }
   };
   $("prev").onclick = () => stepReplay(-1).catch(() => {});
   $("next").onclick = () => stepReplay(1).catch(() => {});

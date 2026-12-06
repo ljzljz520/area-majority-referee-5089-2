@@ -1,0 +1,43 @@
+{
+  "package": "地图与边缘战局包",
+  "schema": "area-majority-battle-pack-manifest/1",
+  "version": 1,
+  "created": "2026-12-06",
+  "purpose": "提供四区连通手绘岛图的可编辑图块源稿、同分残局的倒数第二手编辑资源、平票对名次影响的逐步演示，以及只差一条邻接边的收官版图对照。",
+  "entry_doc": "battle_pack/战局包说明与手算账单.md",
+  "map_sources": [
+    {"id": "island-four-v1-ring", "file": "map_sources/island_four_v1.source.json", "role": "四区连通环图源稿 v1（原始版本）"},
+    {"id": "island-four-v2-acbridge", "file": "map_sources/island_four_v2_acbridge.source.json", "role": "由可编辑源件改一处输入（新增 A-C 边）产生的新版本，仍四区连通"},
+    {"id": "draft-svgs", "file": "map_sources/drafts/", "role": "由 scripts/build_map_assets.py 从源件生成的 SVG 图块稿与分区 tile"}
+  ],
+  "resources": [
+    {"id": "tie-shared-penultimate", "file": "battle_pack/scenarios/tie_shared_penultimate.json", "title": "平票双结算：共享倒数第二手残局（局一即时控制者保留 / 局二邻区重算）"},
+    {"id": "edge-pair-one-border", "file": "battle_pack/scenarios/edge_pair_one_border.json", "title": "只差一条邻接边的两张收官版图与两套可复演顺序"},
+    {"id": "two-region-lead-branch", "file": "battle_pack/scenarios/two_region_lead_branch.json", "title": "验收：两区并列领先残局，玩家可走出 α/β 两种结算"}
+  ],
+  "ledger": "battle_pack/hand_bills.json",
+  "verification_record": "battle_pack/虚拟桌面核查记录.md",
+  "browser_verification": {
+    "script": "scripts/browser_acceptance.cjs",
+    "command": "node scripts/browser_acceptance.cjs",
+    "report": "battle_pack/browser_verification.json",
+    "screenshots_dir": "screenshots",
+    "assertions": 30,
+    "all_ok": true,
+    "evidence": "真实 Chromium（Playwright 1.58.2 / chromium-1208）驱动运行中的 8000 端口入口，30/30 断言通过，无 pageerror/console error/failed request，13 张截图"
+  },
+  "demos": [
+    {"script": "battle_pack/demos/step_demo.py", "usage": "python3 battle_pack/demos/step_demo.py", "role": "逐步操作演示：打印 checkpoint 对账、每手行动、逐区手算与最终排名并自检"},
+    {"script": "scripts/verify_pack.py", "usage": "python3 scripts/verify_pack.py", "role": "裁判核对：运行全部资源分支并与独立手账比对，生成分支目录"},
+    {"script": "scripts/build_map_assets.py", "usage": "python3 scripts/build_map_assets.py", "role": "从可编辑源件生成 SVG 图块源稿"},
+    {"script": "scripts/browser_acceptance.cjs", "usage": "node scripts/browser_acceptance.cjs", "role": "真实浏览器交互验收：30 项断言覆盖两种结算、一条边并排核对、两区同时改变、α/β 逆转、地图真实点击与全包核对，输出 JSON 报告与 13 张截图"}
+  ],
+  "ui_entry": "python3 -m area_majority serve --port 8000 后打开 http://127.0.0.1:8000/，使用战局包面板、地图版本切换与并排核对。",
+  "acceptance_checks": [
+    "总分可逐区独立复算（region_bills 之和 == totals）",
+    "用例包含一项行动改变两个区的多数（验收按钮与 tests/test_battle_pack.py）",
+    "只改地图源件一处输入（v1→v2 仅新增 A-C 边），并排核对终局计分格",
+    "两区并列领先残局可走出两种结算且名次逆转",
+    "两张差一条边的版图给出两套可复演行动顺序并用手账核对"
+  ]
+}

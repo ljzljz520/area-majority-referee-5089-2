@@ -1,11 +1,20 @@
-"""四区连通手绘岛图：区域、邻接关系与手绘几何数据（GUI 按此真实数据渲染）。"""
+"""四区连通手绘岛图：从可编辑源件 ``map_sources/island_four_v1.source.json`` 载入。
 
-REGIONS = ["A", "B", "C", "D"]
+本模块保留旧的模块级常量（REGIONS / BORDERS / MAP 等），供既有测试与
+``python -m area_majority`` 使用；引擎与网页的运行时地图以
+``area_majority.map_source`` 加载的规范规格为准，可切换 v2 等其他源件。
+"""
 
-REGION_NAMES = {"A": "北岬", "B": "东湾", "C": "南礁", "D": "西林"}
+from .map_source import MAP_SOURCES_DIR, load_map_source
+
+_DEFAULT_SPEC = load_map_source(MAP_SOURCES_DIR / "island_four_v1.source.json")
+
+REGIONS = list(_DEFAULT_SPEC["region_order"])
+
+REGION_NAMES = {r: _DEFAULT_SPEC["regions"][r]["name"] for r in REGIONS}
 
 # 四区连通：环形邻接，每条邻接边中点是一处可放共享棋子的桥点。
-BORDERS = [("A", "B"), ("B", "C"), ("C", "D"), ("D", "A")]
+BORDERS = [(b["a"], b["b"]) for b in _DEFAULT_SPEC["borders"]]
 
 
 def border_key(a, b):
@@ -22,40 +31,14 @@ def neighbors(region):
     return sorted(out)
 
 
-# 手绘岛图几何（SVG viewBox 800x600）。
+# 手绘岛图几何（SVG viewBox 800x600），结构与网页渲染器约定一致。
 MAP = {
-    "viewBox": "0 0 800 600",
-    "island": (
-        "M68,96 C150,30 330,26 430,50 C560,20 720,70 748,180 "
-        "C790,260 780,420 720,500 C640,580 400,586 260,560 "
-        "C120,570 40,480 46,360 C20,240 30,150 68,96 Z"
-    ),
+    "viewBox": _DEFAULT_SPEC["viewBox"],
+    "island": _DEFAULT_SPEC["island"],
     "regions": {
-        "A": {
-            "d": "M118,128 C150,84 244,72 302,98 C348,120 362,178 332,222 "
-                 "C300,264 206,272 152,244 C106,218 92,166 118,128 Z",
-            "label": [225, 175],
-        },
-        "B": {
-            "d": "M452,110 C500,70 610,72 662,104 C706,132 716,196 684,238 "
-                 "C650,278 540,282 488,252 C442,225 420,150 452,110 Z",
-            "label": [575, 180],
-        },
-        "C": {
-            "d": "M470,360 C520,326 630,324 682,356 C724,384 732,446 700,486 "
-                 "C664,524 548,528 496,498 C452,472 436,396 470,360 Z",
-            "label": [580, 430],
-        },
-        "D": {
-            "d": "M112,372 C150,330 254,322 308,350 C352,374 364,434 332,476 "
-                 "C298,514 196,520 146,490 C102,464 84,408 112,372 Z",
-            "label": [225, 430],
-        },
+        r: {"d": _DEFAULT_SPEC["regions"][r]["d"],
+            "label": _DEFAULT_SPEC["regions"][r]["label"]}
+        for r in REGIONS
     },
-    "borderPoints": {
-        "A-B": [400, 165],
-        "B-C": [715, 300],
-        "C-D": [400, 500],
-        "D-A": [100, 300],
-    },
+    "borderPoints": dict(_DEFAULT_SPEC["border_points"]),
 }

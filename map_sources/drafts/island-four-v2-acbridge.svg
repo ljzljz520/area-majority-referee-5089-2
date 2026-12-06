@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" font-family="KaiTi, STKaiti, serif">
+<rect width="100%" height="100%" fill="#bcd8e8"/>
+<path d="M68,96 C150,30 330,26 430,50 C560,20 720,70 748,180 C790,260 780,420 720,500 C640,580 400,586 260,560 C120,570 40,480 46,360 C20,240 30,150 68,96 Z" fill="#ead9ae" stroke="#c9b787" stroke-width="3"/>
+<path d="M225.0,175.0 Q400.0,165.0 575.0,180.0" fill="none" stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+<path d="M575.0,180.0 Q715.0,300.0 580.0,430.0" fill="none" stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+<path d="M580.0,430.0 Q400.0,500.0 225.0,430.0" fill="none" stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+<path d="M225.0,430.0 Q100.0,300.0 225.0,175.0" fill="none" stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+<path d="M225.0,175.0 Q392.0,306.0 580.0,430.0" fill="none" stroke="#b89b5e" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+<path d="M118,128 C150,84 244,72 302,98 C348,120 362,178 332,222 C300,264 206,272 152,244 C106,218 92,166 118,128 Z" fill="#d3e8d7" stroke="#8a7a55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="225.0" y="175.0" font-size="22" text-anchor="middle" fill="#4a3f2a">北岬 A</text>
+<path d="M452,110 C500,70 610,72 662,104 C706,132 716,196 684,238 C650,278 540,282 488,252 C442,225 420,150 452,110 Z" fill="#cfdff0" stroke="#8a7a55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="575.0" y="180.0" font-size="22" text-anchor="middle" fill="#4a3f2a">东湾 B</text>
+<path d="M470,360 C520,326 630,324 682,356 C724,384 732,446 700,486 C664,524 548,528 496,498 C452,472 436,396 470,360 Z" fill="#f0dcc0" stroke="#8a7a55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="580.0" y="430.0" font-size="22" text-anchor="middle" fill="#4a3f2a">南礁 C</text>
+<path d="M112,372 C150,330 254,322 308,350 C352,374 364,434 332,476 C298,514 196,520 146,490 C102,464 84,408 112,372 Z" fill="#e5d5ec" stroke="#8a7a55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="225.0" y="430.0" font-size="22" text-anchor="middle" fill="#4a3f2a">西林 D</text>
+<circle cx="400.0" cy="165.0" r="17" fill="#fff7e0" stroke="#8a7a55" stroke-width="2"/>
+<text x="400.0" y="170.0" font-size="13" text-anchor="middle" fill="#6a5b3a">A-B</text>
+<circle cx="715.0" cy="300.0" r="17" fill="#fff7e0" stroke="#8a7a55" stroke-width="2"/>
+<text x="715.0" y="305.0" font-size="13" text-anchor="middle" fill="#6a5b3a">B-C</text>
+<circle cx="400.0" cy="500.0" r="17" fill="#fff7e0" stroke="#8a7a55" stroke-width="2"/>
+<text x="400.0" y="505.0" font-size="13" text-anchor="middle" fill="#6a5b3a">C-D</text>
+<circle cx="100.0" cy="300.0" r="17" fill="#fff7e0" stroke="#8a7a55" stroke-width="2"/>
+<text x="100.0" y="305.0" font-size="13" text-anchor="middle" fill="#6a5b3a">A-D</text>
+<circle cx="392.0" cy="306.0" r="17" fill="#fff7e0" stroke="#8a7a55" stroke-width="2"/>
+<text x="392.0" y="311.0" font-size="13" text-anchor="middle" fill="#6a5b3a">A-C</text>
+</svg>

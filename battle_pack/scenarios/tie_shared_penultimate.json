@@ -1,0 +1,107 @@
+{
+  "schema": "area-majority-battle-scenario/1",
+  "id": "tie-shared-penultimate",
+  "name": "平票双结算 · 共享倒数第二手残局（局一即时控制者保留 / 局二邻区结算后重算）",
+  "description": "两局从同一个倒数第二手 checkpoint（第10手后）开局：当前手算分数完全相同（红12:蓝12），棋子数完全相同（红5蓝5）。局一按即时控制者规则裁定 A 区平票，蓝（第10手追平者）保留头名；局二由红在 A-B 边落共享棋子，裁判用同一快照重算 A、B 两区多数。资源为可编辑 JSON，可在界面从该 checkpoint 自由走出末步。",
+  "map_source": "map_sources/island_four_v1.source.json",
+  "players": ["红", "蓝"],
+  "phase_tables": [[5, 3, 1]],
+  "config": {"mode": "frozen", "tie_rule": "split"},
+  "checkpoint": {
+    "after_turn": 10,
+    "label": "倒数第二手=第10手：蓝在 A 北岬落下第2子，A 变成红2:蓝2 平票；蓝是 A 的即时控制者",
+    "same_ledger_for_both_games": {
+      "provisional_totals": {"红": 12, "蓝": 12},
+      "piece_counts": {"红": 5, "蓝": 5},
+      "influence": {"A": {"红": 2, "蓝": 2}, "B": {"红": 1, "蓝": 2}, "C": {"红": 2, "蓝": 1}, "D": {}}
+    }
+  },
+  "prefix_ops": [
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "蓝", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "A"},
+    {"player": "红", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "蓝", "type": "place_piece", "region": "B"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "红", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "C"},
+    {"player": "蓝", "type": "place_piece", "region": "A"}
+  ],
+  "branches": [
+    {
+      "id": "controller_keep",
+      "label": "局一 · 平票按即时控制者保留地块（第11手结束计分，controller 裁定）",
+      "tie_rule": "controller",
+      "ops": [{"type": "end_scoring"}],
+      "narrative": "终局版图与 checkpoint 相同：A 区 2:2 平票，最近一次影响 A 的行动是第10手蓝落子，蓝即即时控制者，保留 A 头名 5 分；红取次名 3 分。",
+      "expected": {
+        "tie_rule": "controller",
+        "totals": {"红": 11, "蓝": 13},
+        "ranking": ["蓝", "红"],
+        "region_totals": {"A": {"蓝": 5, "红": 3}, "B": {"蓝": 5, "红": 3}, "C": {"红": 5, "蓝": 3}, "D": {}},
+        "cells": [
+          {"region": "A", "status": "scored", "player": "蓝", "points": 5, "place": 1, "tied": false, "public_turn": 11},
+          {"region": "A", "status": "scored", "player": "红", "points": 3, "place": 2, "tied": false, "public_turn": 11},
+          {"region": "B", "status": "scored", "player": "蓝", "points": 5, "place": 1, "tied": false, "public_turn": 11},
+          {"region": "B", "status": "scored", "player": "红", "points": 3, "place": 2, "tied": false, "public_turn": 11},
+          {"region": "C", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 11},
+          {"region": "C", "status": "scored", "player": "蓝", "points": 3, "place": 2, "tied": false, "public_turn": 11},
+          {"region": "D", "status": "empty", "public_turn": 11}
+        ]
+      }
+    },
+    {
+      "id": "split_reference",
+      "label": "对照 · 同一终局版图改用平票平分规则",
+      "tie_rule": "split",
+      "ops": [{"type": "end_scoring"}],
+      "narrative": "同一版图、同一棋子数，仅把 A 区平票改为平分名次 (5+3)//2=4：双方总分 12:12 完全持平，名次按玩家名册顺序记为红在前——这正是平票本身对名次的影响边界。",
+      "expected": {
+        "tie_rule": "split",
+        "totals": {"红": 12, "蓝": 12},
+        "ranking": ["红", "蓝"],
+        "region_totals": {"A": {"红": 4, "蓝": 4}, "B": {"蓝": 5, "红": 3}, "C": {"红": 5, "蓝": 3}, "D": {}},
+        "cells": [
+          {"region": "A", "status": "scored", "player": "红", "points": 4, "place": 1, "tied": true, "public_turn": 11},
+          {"region": "A", "status": "scored", "player": "蓝", "points": 4, "place": 1, "tied": true, "public_turn": 11},
+          {"region": "B", "status": "scored", "player": "蓝", "points": 5, "place": 1, "tied": false, "public_turn": 11},
+          {"region": "B", "status": "scored", "player": "红", "points": 3, "place": 2, "tied": false, "public_turn": 11},
+          {"region": "C", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 11},
+          {"region": "C", "status": "scored", "player": "蓝", "points": 3, "place": 2, "tied": false, "public_turn": 11},
+          {"region": "D", "status": "empty", "public_turn": 11}
+        ]
+      }
+    },
+    {
+      "id": "neighbor_recompute",
+      "label": "局二 · 红在 A-B 邻接边放共享棋子，等相邻区同快照重算多数",
+      "tie_rule": "split",
+      "ops": [
+        {"player": "红", "type": "place_shared", "border": ["A", "B"]},
+        {"type": "end_scoring"}
+      ],
+      "narrative": "第11手一项行动同时牵连 A（平票区）与相邻 B：共享子在两个区各计 1 点影响力。同一快照重算：A 变 红3:蓝2（红多数，5:3）；B 变 红2:蓝2（新平票，各 4）；C 不变。终局 红14:蓝10，名次 [红,蓝]，与局一 [蓝,红] 正好相反。",
+      "expected": {
+        "tie_rule": "split",
+        "totals": {"红": 14, "蓝": 10},
+        "ranking": ["红", "蓝"],
+        "region_totals": {
+          "A": {"红": 5, "蓝": 3},
+          "B": {"红": 4, "蓝": 4},
+          "C": {"红": 5, "蓝": 3},
+          "D": {}
+        },
+        "cells": [
+          {"region": "A", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 12},
+          {"region": "A", "status": "scored", "player": "蓝", "points": 3, "place": 2, "tied": false, "public_turn": 12},
+          {"region": "B", "status": "scored", "player": "红", "points": 4, "place": 1, "tied": true, "public_turn": 12},
+          {"region": "B", "status": "scored", "player": "蓝", "points": 4, "place": 1, "tied": true, "public_turn": 12},
+          {"region": "C", "status": "scored", "player": "红", "points": 5, "place": 1, "tied": false, "public_turn": 12},
+          {"region": "C", "status": "scored", "player": "蓝", "points": 3, "place": 2, "tied": false, "public_turn": 12},
+          {"region": "D", "status": "empty", "public_turn": 12}
+        ]
+      }
+    }
+  ]
+}

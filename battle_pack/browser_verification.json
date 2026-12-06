@@ -1,0 +1,177 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "chrome": "/tmp/browser/pw-browsers/chromium-1208/chrome-linux/chrome",
+  "at": "2026-12-06T17:53:28.299Z",
+  "checks": [
+    {
+      "name": "首屏标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1 四条规范键邻接边",
+      "ok": true,
+      "detail": "A-B,B-C,C-D,A-D"
+    },
+    {
+      "name": "地图版本下拉含 v2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "逐区账单面板存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C0 逐区试算 红12",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C0 逐区试算 蓝12",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C0 影响行含 A 2:2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "controller 分支手账通过",
+      "ok": true,
+      "detail": "手账核对：通过 ✓局一 · 平票按即时控制者保留地块（第11手结束计分，controller 裁定）总分 红11 蓝13｜名次 蓝 > 红"
+    },
+    {
+      "name": "计分格标注控制者保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "局一名次 蓝>红",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neighbor 分支 红14蓝10 通过",
+      "ok": true,
+      "detail": "手账核对：通过 ✓局二 · 红在 A-B 邻接边放共享棋子，等相邻区同快照重算多数总分 红14 蓝10｜名次 红 > 蓝"
+    },
+    {
+      "name": "局二 A 红5 且 B 并列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 主图出现 A-C 第五条边",
+      "ok": true,
+      "detail": "A-B,B-C,C-D,A-D,A-C"
+    },
+    {
+      "name": "diff 声明仅改一处",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "diff 受牵连区域 A/C 名称",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "diff 名次逆转",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "跨边界 v1 拒绝",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "卡片含 S1 11:13 与 S2 13:11",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "并排卡各含计分格表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "验收前后持有者",
+      "ok": true,
+      "detail": "验收用例（一项行动改变两个区的多数）：行动前多数：北岬=平票/无主，东湾=黄，南礁=平票/无主，西林=平票/无主红在 A-B 放共享后多数：北岬=红，东湾=平票/无主，南礁=平票/无主，西林=平票/无主✓ A 与 B 两区多数同时改变（当前为行动后局面，可点“结束计分”查看计分格）"
+    },
+    {
+      "name": "验收结算格覆盖三玩家",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "α 手账 红9蓝7黄5 通过",
+      "ok": true,
+      "detail": "手账核对：通过 ✓结算 α · 红在 A 追平 2:2（平分）→ 红 9 : 蓝 7 : 黄 5总分 红9 蓝7 黄5｜名次 红 > 蓝 > 黄"
+    },
+    {
+      "name": "α 排名文本",
+      "ok": true,
+      "detail": "名次：红 > 蓝 > 黄"
+    },
+    {
+      "name": "β 名次逆转 蓝>红>黄",
+      "ok": true,
+      "detail": "名次：蓝 > 红 > 黄"
+    },
+    {
+      "name": "β 手账 红7蓝9黄5 通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手动 controller 终局逐区复算一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手动控制者结算 蓝13",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手动结算格有控制者标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "地图点击落子+桥点共享进入次序",
+      "ok": true,
+      "detail": "1.红 → 2.红"
+    },
+    {
+      "name": "A 区已有红棋子、A-B 桥点已有红共享子",
+      "ok": true,
+      "detail": "{\"ab\":[{\"player\":\"红\",\"kind\":\"shared\"}],\"regionA\":[{\"player\":\"红\",\"kind\":\"piece\"}]}"
+    }
+  ],
+  "checkCount": 30,
+  "allOk": true,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "screenshots": [
+    "01_map_v1_initial.png",
+    "02_pack_checkpoint_c0.png",
+    "03_controller_keep.png",
+    "04_neighbor_recompute.png",
+    "05_map_v2_acbridge.png",
+    "06_compare_grids.png",
+    "07_acceptance_two_regions.png",
+    "08_acceptance_settled_grid.png",
+    "09_lead_alpha_red.png",
+    "10_lead_beta_reversal.png",
+    "11_free_controller_play.png",
+    "12_manual_map_clicks.png",
+    "13_pack_verify.png"
+  ]
+}
